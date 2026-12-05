@@ -12,7 +12,7 @@ collision_mask = 4
 script = ExtResource("1_fyfj1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1888028409]
-modulate = Color(0.56023896, 0.018582309, 9.62615e-08, 1)
+modulate = Color(1, 0.99607843, 1, 1)
 position = Vector2(-1.0000001, 2.0000002)
 scale = Vector2(0.09, 0.09)
 texture = ExtResource("2_fyfj1")

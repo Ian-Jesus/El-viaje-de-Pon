@@ -3,26 +3,27 @@
 [ext_resource type="Script" uid="uid://g3ic7maln2co" path="res://Scripts/pon.gd" id="1_4aqyl"]
 [ext_resource type="Texture2D" uid="uid://cnb165qfdiie4" path="res://Sprites/PonVolando.0001.png" id="2_luh3v"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_obaep"]
-size = Vector2(60, 80)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4lm8w"]
+radius = 25.0
+height = 98.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5sfa"]
-size = Vector2(50, 70)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_11684"]
+radius = 17.0
+height = 72.0
 
 [node name="Pon" type="CharacterBody2D" unique_id=1275403122 groups=["jugador"]]
 collision_mask = 4
 script = ExtResource("1_4aqyl")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1451987269]
+[node name="AreaDaño" type="Area2D" parent="." unique_id=1451987269]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1843141271]
-shape = SubResource("RectangleShape2D_obaep")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AreaDaño" unique_id=1843141271]
+shape = SubResource("CapsuleShape2D_4lm8w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=950693881]
-position = Vector2(0, 10)
-shape = SubResource("RectangleShape2D_q5sfa")
+[node name="AreaColision" type="CollisionShape2D" parent="." unique_id=950693881]
+shape = SubResource("CapsuleShape2D_11684")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1120059644]
 position = Vector2(-5, 15)
@@ -32,4 +33,4 @@ texture = ExtResource("2_luh3v")
 [node name="Marker2D" type="Marker2D" parent="." unique_id=254452638]
 position = Vector2(0, -65)
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="AreaDaño" to="." method="_on_area_2d_body_entered"]

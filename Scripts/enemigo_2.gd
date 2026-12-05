@@ -21,7 +21,7 @@ func cambio_de_patron():
 
 func disparo():
 	sprite.play("ataque")
-	await get_tree().create_timer(0.9).timeout
+	await get_tree().create_timer(0.9,false).timeout
 	var b2 = bala2.instantiate()
 	b2.iniciar($Marker2D.global_position,PI)
 	get_tree().root.add_child(b2)

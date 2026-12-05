@@ -11,11 +11,12 @@ extends CanvasLayer
 @onready var puntuacion: Label = $Puntuacion
 @onready var tiempoE: Label = $Tiempo
 #Variables
-var segAumentaNivel = [10,20,60,100,120,180]
+var segAumentaNivel = [20,60,100,120,150,180,210]
 var nivel = 0
 var cont = 0
 var punt = 0
-@export var vida = 10
+var invulnerabilidad = false
+@export var vida = 5
 var vidaDrMedusa = 10
 @export var condicionVictoria = 100
 var unicavez:bool=true
@@ -74,15 +75,24 @@ func _condicion_victoria_p():
 
 func _iniciarTimer():
 	cont+=1
-	mensaje.text = "Nave Preparada!"
+	mensaje.text = ""
 	inicioT.start()
 
 func _pon_recibe_daño():
-	vida -= 1
-	_controlador_barra_de_vida_pon()
-	if vida <= 0:
-		Global.puntuacion = punt
-		Global.derrota.emit()
+	if invulnerabilidad:
+		await get_tree().create_timer(2.0).timeout
+		invulnerabilidad = false
+		# aparte me parece muy importante que la idea sea esquivar
+		# no destruir, por lo cual ESTA FORMA DE HACER LA LOGICA 
+		# DIFICULTA LA IMPLEMENTACION, la proxima lo cambio
+		# el jugador debe recibir feedback de esto
+	else:
+		vida -= 1
+		_controlador_barra_de_vida_pon()
+		invulnerabilidad = true
+		if vida <= 0:
+			Global.puntuacion = punt
+			Global.derrota.emit()
 
 func _enemigo_destruido(_puntos:int):
 	punt = Global.puntuacion
@@ -95,10 +105,10 @@ func _on_inicio_timer_timeout() -> void:
 			mensaje.text = "Este texto se coló por un agujero de gusano"
 			inicioT.start()
 		2:
-			mensaje.text = "Pon Preparado!"
+			#mensaje.text = "Pon Preparado!"
 			inicioT.start()
 		3:
-			mensaje.text = "Salva al Mundo!"
+			#mensaje.text = "Salva al Mundo!"
 			inicioT.start()
 		5:
 			mensaje.text = ""
@@ -113,10 +123,6 @@ func _controlador_barra_de_vida_pon():
 		3:barraVida.texture = bvp[3]
 		4:barraVida.texture = bvp[4]
 		5:barraVida.texture = bvp[5]
-		6:barraVida.texture = bvp[6]
-		7:barraVida.texture = bvp[7]
-		8:barraVida.texture = bvp[8]
-		9:barraVida.texture = bvp[9]
 
 func _controlador_barra_de_vida_dr_medusa(vidaDrMedusa):
 	match vidaDrMedusa:

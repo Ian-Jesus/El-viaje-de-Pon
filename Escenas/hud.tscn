@@ -26,7 +26,7 @@
 
 [node name="HUD" type="CanvasLayer" unique_id=1808341901]
 script = ExtResource("1_4nel0")
-bvp = [ExtResource("2_wttlh"), ExtResource("3_1iyui"), ExtResource("4_he5oc"), ExtResource("5_0p20x"), ExtResource("6_tbrkm"), ExtResource("7_lqiex"), ExtResource("8_tctaf"), ExtResource("9_3lm4k"), ExtResource("10_1663e"), ExtResource("11_h428n"), ExtResource("3_2in0g")]
+bvp = Array[Resource]([ExtResource("2_wttlh"), ExtResource("3_1iyui"), ExtResource("4_he5oc"), ExtResource("5_0p20x"), ExtResource("6_tbrkm"), ExtResource("7_lqiex"), ExtResource("8_tctaf"), ExtResource("9_3lm4k"), ExtResource("10_1663e"), ExtResource("11_h428n"), ExtResource("3_2in0g")])
 bvdm = Array[Resource]([ExtResource("13_uq3vo"), ExtResource("14_6lb5h"), ExtResource("15_i528q"), ExtResource("16_axtw5"), ExtResource("17_juba5"), ExtResource("18_lgmgk"), ExtResource("19_tuda1"), ExtResource("20_gnyan"), ExtResource("21_c3md3"), ExtResource("22_dgm3n"), ExtResource("3_5x6hg")])
 
 [node name="Puntuacion" type="Label" parent="." unique_id=2035269953]
@@ -69,7 +69,7 @@ autowrap_mode = 3
 [node name="InicioTimer" type="Timer" parent="." unique_id=702841241]
 
 [node name="TiempoJuego" type="Timer" parent="." unique_id=951096571]
-wait_time = 120.0
+wait_time = 180.0
 autostart = true
 
 [node name="PeligroT" type="Timer" parent="." unique_id=1070822580]
@@ -95,7 +95,7 @@ offset_top = -65.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 0
-texture = ExtResource("3_2in0g")
+texture = ExtResource("7_lqiex")
 
 [connection signal="timeout" from="InicioTimer" to="." method="_on_inicio_timer_timeout"]
 [connection signal="timeout" from="TiempoJuego" to="." method="_on_tiempo_juego_timeout"]

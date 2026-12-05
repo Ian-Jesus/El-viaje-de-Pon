@@ -1,7 +1,7 @@
 extends CharacterBody2D
 const enemigo = preload("uid://yyuxqkxovco7")
 const enemigo2 = preload("uid://cpox8dn7qf13c")
-
+var primeraVezE2:bool = true
 @onready var demorai: Timer = $demoraInvocacion
 var nivel = 0
 
@@ -24,6 +24,14 @@ func invocarEnemigo2(_nivel):
 	var e2 = enemigo2.instantiate()
 	e2.iniciar(position)
 	get_tree().root.add_child(e2)
+	if primeraVezE2:
+		primeraVezE2 = false
+		demorai.stop()
+		await get_tree().create_timer(6.5,false).timeout
+		demorai.start()
+
+	
+
 func aumentaVelocidad(_nivel):
 	invocarEnemigo2(_nivel)
 	demorai.set_wait_time(funx(_nivel))

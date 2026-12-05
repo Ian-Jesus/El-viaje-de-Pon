@@ -23,7 +23,7 @@ texture = ExtResource("2_yjou0")
 wait_time = 3.0
 
 [node name="1Inv" type="Timer" parent="." unique_id=778725435]
-wait_time = 3.0
+wait_time = 8.0
 one_shot = true
 autostart = true
 

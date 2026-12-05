@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://boplufmbjn320"]
+
+[ext_resource type="Script" uid="uid://c6i4f3t8rskof" path="res://Scripts/UI/menu_pausa.gd" id="1_vhfbk"]
+[ext_resource type="PackedScene" uid="uid://dx5w2b3ab82d3" path="res://Escenas/confirmacion_salir.tscn" id="2_u1its"]
+
+[node name="menuPausa" type="CanvasLayer" unique_id=220961745]
+process_mode = 3
+layer = 5
+script = ExtResource("1_vhfbk")
+
+[node name="MenuPausa" type="Control" parent="." unique_id=336583286]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MenuPausa" unique_id=103553434]
+modulate = Color(0.654902, 0, 1, 1)
+self_modulate = Color(0.7019608, 0, 1, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.0
+offset_top = -97.0
+offset_right = 167.0
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPausa/Panel" unique_id=1427427366]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Seguir" type="Button" parent="MenuPausa/Panel/VBoxContainer" unique_id=647915980]
+process_mode = 3
+layout_mode = 2
+text = "Seguir"
+
+[node name="Opciones" type="Button" parent="MenuPausa/Panel/VBoxContainer" unique_id=1338500116]
+process_mode = 3
+visible = false
+layout_mode = 2
+text = "Opciones"
+
+[node name="Salir" type="Button" parent="MenuPausa/Panel/VBoxContainer" unique_id=2098749950]
+process_mode = 3
+layout_mode = 2
+text = "Salir"
+
+[node name="confirmacionSalir" parent="." unique_id=887308383 instance=ExtResource("2_u1its")]
+visible = false
+
+[connection signal="pressed" from="MenuPausa/Panel/VBoxContainer/Seguir" to="." method="_on_seguir_pressed"]
+[connection signal="pressed" from="MenuPausa/Panel/VBoxContainer/Seguir" to="MenuPausa" method="_on_seguir_pressed"]
+[connection signal="pressed" from="MenuPausa/Panel/VBoxContainer/Opciones" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="MenuPausa/Panel/VBoxContainer/Opciones" to="MenuPausa" method="_on_opciones_pressed"]
+[connection signal="pressed" from="MenuPausa/Panel/VBoxContainer/Salir" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="MenuPausa/Panel/VBoxContainer/Salir" to="MenuPausa" method="_on_salir_pressed"]

@@ -6,7 +6,7 @@ func iniciar(pos):
 
 func _ready() -> void:
 	Global.derrota.connect(Callable(self,"destruir"))
-	await get_tree().create_timer(tiempo).timeout
+	await get_tree().create_timer(tiempo,false).timeout
 	destruir()
 
 func destruir():

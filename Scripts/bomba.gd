@@ -57,7 +57,7 @@ func _iniciar_explota():
 	aSprite.visible = false
 	sprite.visible = true
 	alcance.shape.radius = 120.0
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8,false).timeout
 	destruir()
 
 

@@ -11,7 +11,8 @@ extends CharacterBody2D
 #region Variables
 
 var minTiempo = 7.0
-var maxTiempo = 8.0
+var maxTiempo = 10.0
+var primeraVez = 40.0
 var velocidadBase: float = 333.3
 # Puedo ver temas de velocidad para ver que tan aleatorio aparece, o directamente crearlo en una posicion aleatoria.
 @onready var timerAtaque: Timer = $dispararT
@@ -45,7 +46,7 @@ func _ready() -> void:
 	_iniciar()
 func _iniciar():
 	velocity = Vector2(velocidadBase,0)
-	timerAtaque.wait_time = randf_range(minTiempo, maxTiempo)
+	timerAtaque.wait_time = primeraVez
 	timerAtaque.start()
 
 func _physics_process(delta):
@@ -118,11 +119,11 @@ func cambio_estado() -> void: # Ejecuta las acciones de los distintos estados
 func aparecer():
 	velocity = Vector2(0,0)
 	velocity = Vector2(0, 200)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0,false).timeout
 	velocity = Vector2(0,0)
 func ocultar():
 	velocity = Vector2(0,-200)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0,false).timeout
 	velocity = Vector2(0,0)
 	velocity = Vector2(velocidadBase,0)
 
@@ -130,7 +131,7 @@ func ataque1():
 	await aparecer()
 	sprite.play("ataque")
 	crear_tentaculo()
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
 
 func crear_tentaculo():
@@ -138,7 +139,7 @@ func crear_tentaculo():
 	var a = ADVERTENCIA.instantiate()
 	a.iniciar(pos)
 	get_tree().root.add_child(a)
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.5,false).timeout
 	var t = TENTACULO.instantiate()
 	t.iniciar(pos)
 	get_tree().root.add_child(t)
@@ -147,7 +148,7 @@ func ataque2():
 	await aparecer()
 	sprite.play("risa")
 	crear_bomba()
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
 
 func crear_bomba():
@@ -159,27 +160,28 @@ func ataque3():
 	await aparecer()
 	sprite.play("quieto")
 	crear_paraguas()
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
 
 func crear_paraguas():
 	var p = PARAGUAS.instantiate()
 	add_child(p)
 	p.iniciar()
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0,false).timeout
 	p.destruir()
 
 func emote():
 	await aparecer()
 	sprite.play("emote")
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
 #endregion
 
 #region Otros
 
 func _on_disparar_t_timeout() -> void:
-	cambiar_actual()
+	estadoActual = estadoM.ataque1
+	#cambiar_actual()
 	await cambio_estado()
 	timerAtaque.wait_time = randf_range(minTiempo, maxTiempo)
 	timerAtaque.start()
@@ -188,13 +190,13 @@ func todo():
 	# func aparecer():
 	velocity = Vector2(0,0)
 	velocity = Vector2(0,200)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0,false).timeout
 	velocity = Vector2(0,0)
 	# func esperar():
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0,false).timeout
 	# func ocultarse():
 	velocity = Vector2(0,-200)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0,false).timeout
 	velocity = Vector2(0,0)
 	velocity = Vector2(velocidadBase,0)
 #endregion

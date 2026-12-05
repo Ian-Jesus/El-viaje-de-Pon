@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://d1kp07tvhp6yx"]
+
+[ext_resource type="Texture2D" uid="uid://bifqnnmd8kbjf" path="res://Sprites/prototipos/Huds/bArriba.png" id="1_cpfte"]
+[ext_resource type="Script" uid="uid://dgn78ifv6jk07" path="res://Scripts/UI/botones.gd" id="1_ex1my"]
+[ext_resource type="Texture2D" uid="uid://u15csidh7w8s" path="res://Sprites/prototipos/Huds/bAbajo.png" id="2_ex1my"]
+[ext_resource type="Texture2D" uid="uid://bu5ou17slr2yh" path="res://Sprites/prototipos/Huds/bIzq.png" id="3_gmrlo"]
+[ext_resource type="Texture2D" uid="uid://c3nbhdxk1tqc6" path="res://Sprites/prototipos/ataque.png" id="3_lyhsx"]
+[ext_resource type="Texture2D" uid="uid://j1lefo80530g" path="res://Sprites/prototipos/Huds/bDer.png" id="4_lyhsx"]
+[ext_resource type="Texture2D" uid="uid://cnb165qfdiie4" path="res://Sprites/PonVolando.0001.png" id="4_w4b43"]
+
+[node name="botones" type="CanvasLayer" unique_id=497527004]
+process_mode = 1
+script = ExtResource("1_ex1my")
+
+[node name="Botones" type="Control" parent="." unique_id=1838273978]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Arriba" type="TextureRect" parent="Botones" unique_id=1278481051]
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 0
+offset_left = 107.0
+offset_top = 291.0
+offset_right = 307.0
+offset_bottom = 491.0
+texture = ExtResource("1_cpfte")
+
+[node name="ataque" type="TextureRect" parent="Botones" unique_id=1668223997]
+custom_maximum_size = Vector2(150, 150)
+layout_mode = 0
+offset_left = 446.0
+offset_top = 310.0
+offset_right = 596.0
+offset_bottom = 460.0
+texture = ExtResource("3_lyhsx")
+
+[node name="pon" type="TextureRect" parent="Botones" unique_id=173075409]
+custom_maximum_size = Vector2(288, 162)
+layout_mode = 0
+offset_left = 390.0
+offset_top = 500.0
+offset_right = 678.0
+offset_bottom = 662.0
+texture = ExtResource("4_w4b43")
+
+[node name="Abajo" type="TextureRect" parent="Botones" unique_id=1945995198]
+visible = false
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 0
+offset_left = 269.0
+offset_top = 313.0
+offset_right = 469.0
+offset_bottom = 513.0
+texture = ExtResource("2_ex1my")
+
+[node name="Izquierda" type="TextureRect" parent="Botones" unique_id=1163435252]
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 464.0
+offset_right = 202.0
+offset_bottom = 664.0
+texture = ExtResource("3_gmrlo")
+
+[node name="Derecha" type="TextureRect" parent="Botones" unique_id=1842705894]
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 0
+offset_left = 159.0
+offset_top = 465.0
+offset_right = 359.0
+offset_bottom = 665.0
+texture = ExtResource("4_lyhsx")

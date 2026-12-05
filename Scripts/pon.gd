@@ -19,7 +19,7 @@ func disparo():
 	b.iniciar($Marker2D.global_position)
 	get_tree().root.add_child(b)
 	puede_disparar = false
-	await get_tree().create_timer(0.75).timeout
+	await get_tree().create_timer(0.75,false).timeout
 	puede_disparar = true
 
 func _physics_process(_delta):
