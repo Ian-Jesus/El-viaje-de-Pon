@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://b71q1rtiudscd"]
 
 [ext_resource type="Script" uid="uid://ckoiffb6wcmpj" path="res://Scripts/UI/pantalla_victoria.gd" id="1_ervxt"]
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="2_1b10w"]
+[ext_resource type="Texture2D" uid="uid://dlothwt3rmku3" path="res://Sprites_Finales/Victoria.png" id="2_w5kqy"]
+[ext_resource type="Texture2D" uid="uid://dsmmjmton53ny" path="res://Sprites_Finales/Botones/15.png" id="3_1b10w"]
+[ext_resource type="Texture2D" uid="uid://dj34svpeoq1mv" path="res://Sprites_Finales/Botones/17.png" id="4_m87en"]
+[ext_resource type="Texture2D" uid="uid://xb425jtsu6y5" path="res://Sprites_Finales/Botones/16.png" id="5_25iuy"]
+[ext_resource type="Texture2D" uid="uid://t2npyeg5x4tm" path="res://Sprites_Finales/Botones/salirNormal.png" id="6_373fl"]
+[ext_resource type="Texture2D" uid="uid://bwrxp5dlp6by1" path="res://Sprites_Finales/Botones/salirPressed.png" id="7_1gh0u"]
+[ext_resource type="Texture2D" uid="uid://b0q7yjrorlwvs" path="res://Sprites_Finales/Botones/salirHover.png" id="8_whuqm"]
 
 [node name="PantallaVictoria" type="Control" unique_id=1688883834]
 custom_minimum_size = Vector2(100, 100)
@@ -12,6 +20,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ervxt")
 
+[node name="fondo" parent="." unique_id=1375437110 instance=ExtResource("2_1b10w")]
+
+[node name="Panel" type="Panel" parent="." unique_id=1051665837]
+custom_minimum_size = Vector2(600, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -325.015
+offset_right = 300.0
+offset_bottom = 325.015
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1743495917]
 layout_mode = 1
 anchors_preset = 8
@@ -19,68 +44,156 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -17.5
-offset_right = 4.0
-offset_bottom = 17.5
+offset_left = -270.0
+offset_top = -306.0
+offset_right = 270.0
+offset_bottom = 306.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Victoria" type="Label" parent="VBoxContainer" unique_id=1214697745]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=165274094]
+visibility_layer = 2
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
-theme_override_font_sizes/font_size = 140
-text = "Victoria"
+texture = ExtResource("2_w5kqy")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="puntosJuego" type="HBoxContainer" parent="VBoxContainer" unique_id=170143447]
+layout_mode = 2
+
+[node name="Puntos" type="Label" parent="VBoxContainer/puntosJuego" unique_id=789874835]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 42
+text = "Puntos"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Puntuacion_max" type="Label" parent="VBoxContainer" unique_id=1082503026]
+[node name="numPuntos" type="Label" parent="VBoxContainer/puntosJuego" unique_id=1197622920]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "Puntuación Maxima"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="max" type="Label" parent="VBoxContainer" unique_id=758263463]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 42
 text = "1000000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Puntuacion" type="Label" parent="VBoxContainer" unique_id=752634312]
+[node name="puntosTiempo" type="HBoxContainer" parent="VBoxContainer" unique_id=1418928101]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "Puntuación"
+
+[node name="Tiempo" type="Label" parent="VBoxContainer/puntosTiempo" unique_id=1400359502]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 42
+text = "Tiempo"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="n" type="Label" parent="VBoxContainer" unique_id=1589461537]
+[node name="minutos" type="Label" parent="VBoxContainer/puntosTiempo" unique_id=346798361]
 layout_mode = 2
-theme_override_font_sizes/font_size = 72
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 42
+text = "(00:00)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="numTiempo" type="Label" parent="VBoxContainer/puntosTiempo" unique_id=1934351617]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 42
 text = "1000000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1590555491]
+[node name="puntosTotales" type="HBoxContainer" parent="VBoxContainer" unique_id=1773002023]
 layout_mode = 2
+
+[node name="Total" type="Label" parent="VBoxContainer/puntosTotales" unique_id=238283613]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 42
+text = "Total"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="numTotal" type="Label" parent="VBoxContainer/puntosTotales" unique_id=1288364006]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 42
+text = "1000000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Puntuacion_max" type="HBoxContainer" parent="VBoxContainer" unique_id=1506678468]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="record" type="Label" parent="VBoxContainer/Puntuacion_max" unique_id=1082503026]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(1, 0.78039217, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "Record"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="numRecord" type="Label" parent="VBoxContainer/Puntuacion_max" unique_id=758263463]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(1, 0.78039217, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1000000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2055918958]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=1983989143]
+custom_minimum_size = Vector2(450, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Nombre"
+alignment = 1
+max_length = 15
+
+[node name="Botones" type="HBoxContainer" parent="." unique_id=1590555491]
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 0
+offset_left = 232.0
+offset_top = 620.0
+offset_right = 536.0
+offset_bottom = 740.0
 size_flags_horizontal = 4
 
-[node name="volverAlMenu" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=879923732]
-custom_minimum_size = Vector2(100, 60)
+[node name="Reiniciar" type="TextureButton" parent="Botones" unique_id=681765731]
+custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 56
-text = "⬅"
-icon_alignment = 1
+texture_normal = ExtResource("3_1b10w")
+texture_pressed = ExtResource("4_m87en")
+texture_hover = ExtResource("5_25iuy")
+ignore_texture_size = true
+stretch_mode = 6
 
-[node name="volverAIntentar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=511401939]
-custom_minimum_size = Vector2(100, 60)
+[node name="Salir" type="TextureButton" parent="Botones" unique_id=1219047118]
+custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 56
-text = "R"
-icon_alignment = 1
-expand_icon = true
+texture_normal = ExtResource("6_373fl")
+texture_pressed = ExtResource("7_1gh0u")
+texture_hover = ExtResource("8_whuqm")
+ignore_texture_size = true
+stretch_mode = 6
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/volverAlMenu" to="." method="_on_volver_al_menu_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/volverAIntentar" to="." method="_on_volver_a_intentar_pressed"]
+[node name="Line2D" type="Line2D" parent="." unique_id=1599927885]
+position = Vector2(119, 456)
+points = PackedVector2Array(500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 3.0
+default_color = Color(0.50140655, 0.5014065, 0.5014065, 1)
+
+[connection signal="text_changed" from="VBoxContainer/HBoxContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="VBoxContainer/HBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="Botones/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="Botones/Salir" to="." method="_on_salir_pressed"]

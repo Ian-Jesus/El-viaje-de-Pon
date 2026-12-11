@@ -2,18 +2,57 @@
 
 [ext_resource type="Script" uid="uid://g3ic7maln2co" path="res://Scripts/pon.gd" id="1_4aqyl"]
 [ext_resource type="Texture2D" uid="uid://cnb165qfdiie4" path="res://Sprites/PonVolando.0001.png" id="2_luh3v"]
+[ext_resource type="Texture2D" uid="uid://bjhvqfjwftg2t" path="res://Sprites_Finales/Pon/pon-vuelataca-2.png" id="4_hg4kq"]
+[ext_resource type="Texture2D" uid="uid://cnii7mj8t7jr3" path="res://Sprites_Finales/Pon/pon-vuelataca-3.png" id="5_cmcfa"]
+[ext_resource type="Texture2D" uid="uid://cifnmd2qner86" path="res://Sprites_Finales/Pon/pon-vuelataca.png" id="5_mwt67"]
+[ext_resource type="Texture2D" uid="uid://dgu7cwx6mun4d" path="res://Sprites_Finales/Pon/pon-vuelataca-1.png" id="6_hpspo"]
+[ext_resource type="Texture2D" uid="uid://c7mbcyu6sffwn" path="res://Sprites_Finales/Pon/pon-golpeado.png" id="7_hg4kq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7asr5"]
+animations = [{
+"frames": [{
+"duration": 1.75,
+"texture": ExtResource("5_mwt67")
+}, {
+"duration": 1.75,
+"texture": ExtResource("6_hpspo")
+}, {
+"duration": 1.75,
+"texture": ExtResource("4_hg4kq")
+}, {
+"duration": 1.75,
+"texture": ExtResource("5_cmcfa")
+}],
+"loop": 1,
+"name": &"ataca",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_hg4kq")
+}],
+"loop": 1,
+"name": &"dañado",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4lm8w"]
 radius = 25.0
 height = 98.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_11684"]
-radius = 17.0
-height = 72.0
+radius = 13.0
+height = 36.0
 
 [node name="Pon" type="CharacterBody2D" unique_id=1275403122 groups=["jugador"]]
 collision_mask = 4
 script = ExtResource("1_4aqyl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=504079912]
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_7asr5")
+animation = &"ataca"
+frame_progress = 0.5705043
 
 [node name="AreaDaño" type="Area2D" parent="." unique_id=1451987269]
 collision_layer = 0
@@ -26,7 +65,8 @@ shape = SubResource("CapsuleShape2D_4lm8w")
 shape = SubResource("CapsuleShape2D_11684")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1120059644]
-position = Vector2(-5, 15)
+visible = false
+position = Vector2(-2, 15.000001)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_luh3v")
 

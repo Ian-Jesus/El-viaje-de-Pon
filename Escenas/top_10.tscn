@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://dmsd4x8l24y4u"]
+
+[ext_resource type="Script" uid="uid://ccbxcahy8hd8e" path="res://Scripts/UI/top_10.gd" id="1_8pl70"]
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="2_1ne8d"]
+[ext_resource type="Texture2D" uid="uid://dsmmjmton53ny" path="res://Sprites_Finales/Botones/15.png" id="3_jbxx2"]
+[ext_resource type="Texture2D" uid="uid://dj34svpeoq1mv" path="res://Sprites_Finales/Botones/17.png" id="4_gsyfy"]
+[ext_resource type="Texture2D" uid="uid://xb425jtsu6y5" path="res://Sprites_Finales/Botones/16.png" id="5_vm3cr"]
+[ext_resource type="Texture2D" uid="uid://t2npyeg5x4tm" path="res://Sprites_Finales/Botones/salirNormal.png" id="6_3suob"]
+[ext_resource type="Texture2D" uid="uid://bwrxp5dlp6by1" path="res://Sprites_Finales/Botones/salirPressed.png" id="7_slebk"]
+[ext_resource type="Texture2D" uid="uid://b0q7yjrorlwvs" path="res://Sprites_Finales/Botones/salirHover.png" id="8_5ro4r"]
+
+[node name="top10" type="Control" unique_id=306877640]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8pl70")
+
+[node name="fondo" parent="." unique_id=1375437110 instance=ExtResource("2_1ne8d")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1454377040]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -283.0
+offset_bottom = 283.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Numero" type="VBoxContainer" parent="HBoxContainer" unique_id=2043356945]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="top1" type="Label" parent="HBoxContainer/Numero" unique_id=10846473]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "1."
+horizontal_alignment = 2
+
+[node name="top2" type="Label" parent="HBoxContainer/Numero" unique_id=1944526646]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "2."
+horizontal_alignment = 2
+
+[node name="top3" type="Label" parent="HBoxContainer/Numero" unique_id=995292499]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "3."
+horizontal_alignment = 2
+
+[node name="top4" type="Label" parent="HBoxContainer/Numero" unique_id=1474740217]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "4."
+horizontal_alignment = 2
+
+[node name="top5" type="Label" parent="HBoxContainer/Numero" unique_id=1569233863]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "5."
+horizontal_alignment = 2
+
+[node name="top6" type="Label" parent="HBoxContainer/Numero" unique_id=1046462348]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "6."
+horizontal_alignment = 2
+
+[node name="top7" type="Label" parent="HBoxContainer/Numero" unique_id=1557886894]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "7."
+horizontal_alignment = 2
+
+[node name="top8" type="Label" parent="HBoxContainer/Numero" unique_id=1078680412]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "8."
+horizontal_alignment = 2
+
+[node name="top9" type="Label" parent="HBoxContainer/Numero" unique_id=1928693935]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "9."
+horizontal_alignment = 2
+
+[node name="top10" type="Label" parent="HBoxContainer/Numero" unique_id=1126723437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "10."
+horizontal_alignment = 2
+
+[node name="Puntuaciones" type="VBoxContainer" parent="HBoxContainer" unique_id=827069526]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="top1" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=2088940129]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top2" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=2107526010]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top3" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=1334655330]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top4" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=1066893142]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top5" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=255310238]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top6" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=730970769]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top7" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=1922797356]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top8" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=1635125296]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top9" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=193843591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="top10" type="Label" parent="HBoxContainer/Puntuaciones" unique_id=596495025]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "123456789"
+horizontal_alignment = 2
+
+[node name="Nombres" type="VBoxContainer" parent="HBoxContainer" unique_id=175491137]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="top1" type="Label" parent="HBoxContainer/Nombres" unique_id=1598233823]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top2" type="Label" parent="HBoxContainer/Nombres" unique_id=1334682353]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top3" type="Label" parent="HBoxContainer/Nombres" unique_id=1716275941]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top4" type="Label" parent="HBoxContainer/Nombres" unique_id=849166047]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top5" type="Label" parent="HBoxContainer/Nombres" unique_id=307690837]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top6" type="Label" parent="HBoxContainer/Nombres" unique_id=415353272]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top7" type="Label" parent="HBoxContainer/Nombres" unique_id=924347863]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top8" type="Label" parent="HBoxContainer/Nombres" unique_id=1615006885]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top9" type="Label" parent="HBoxContainer/Nombres" unique_id=1063362468]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="top10" type="Label" parent="HBoxContainer/Nombres" unique_id=402601436]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "IAN JESUS"
+horizontal_alignment = 2
+
+[node name="Botones2" type="HBoxContainer" parent="." unique_id=1301556332]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 0
+offset_left = 232.0
+offset_top = 821.0
+offset_right = 536.0
+offset_bottom = 941.0
+size_flags_horizontal = 4
+
+[node name="Reiniciar" type="TextureButton" parent="Botones2" unique_id=265336087]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+texture_normal = ExtResource("3_jbxx2")
+texture_pressed = ExtResource("4_gsyfy")
+texture_hover = ExtResource("5_vm3cr")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Salir" type="TextureButton" parent="Botones2" unique_id=508267935]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+texture_normal = ExtResource("6_3suob")
+texture_pressed = ExtResource("7_slebk")
+texture_hover = ExtResource("8_5ro4r")
+ignore_texture_size = true
+stretch_mode = 6
+
+[connection signal="pressed" from="Botones2/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="Botones2/Salir" to="." method="_on_salir_pressed"]

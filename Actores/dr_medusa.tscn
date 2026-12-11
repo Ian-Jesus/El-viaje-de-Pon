@@ -2,30 +2,44 @@
 
 [ext_resource type="Script" uid="uid://dj6l8qljk0ph" path="res://Scripts/dr_medusa.gd" id="1_ufglm"]
 [ext_resource type="Texture2D" uid="uid://17hrretnhp6a" path="res://Sprites/prototipos/drMedusa.png" id="2_ufglm"]
-[ext_resource type="Texture2D" uid="uid://7ofd6052sbxj" path="res://Sprites/prototipos/drMedusaAtacando.png" id="3_b5o22"]
-[ext_resource type="Texture2D" uid="uid://bc3dmtjtci5js" path="res://Sprites/prototipos/drMedusaDañado.png" id="4_01imf"]
-[ext_resource type="Texture2D" uid="uid://dmlts6mh8b6mq" path="res://Sprites/prototipos/drMedusaEmote.png" id="5_7vlhu"]
-[ext_resource type="Texture2D" uid="uid://cqr2yy2laa6gj" path="res://Sprites/prototipos/drMedusaRisa.png" id="6_04lsv"]
+[ext_resource type="Texture2D" uid="uid://bwhp2ytspe16t" path="res://Sprites_Finales/DrMedusa/drMedusaAtaque2.png" id="3_d3qiw"]
+[ext_resource type="Texture2D" uid="uid://dxyqgn825roma" path="res://Sprites_Finales/DrMedusa/drMedusaDaño.png" id="4_5meaq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7asr5"]
-size = Vector2(160, 180)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d3qiw"]
+radius = 60.10408
+height = 199.40413
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_obaep"]
-size = Vector2(160, 170)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5meaq"]
+radius = 50.0
+height = 176.7767
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5meaq"]
+load_path = "res://.godot/imported/drMedusaAtaque1.png-80d1441e6d38977281d4ec1a526fb3a3.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b5o22"]
+load_path = "res://.godot/imported/drMedusaQuieto.png-544144300057c5386cc7ee6efbaa6f9d.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7asr5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_b5o22")
+"texture": SubResource("CompressedTexture2D_5meaq")
 }],
 "loop": 1,
-"name": &"ataque",
+"name": &"ataque1",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_01imf")
+"texture": ExtResource("3_d3qiw")
+}],
+"loop": 1,
+"name": &"ataque2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_5meaq")
 }],
 "loop": 1,
 "name": &"dañado",
@@ -33,26 +47,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_7vlhu")
-}],
-"loop": 1,
-"name": &"emote",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_ufglm")
+"texture": SubResource("CompressedTexture2D_b5o22")
 }],
 "loop": 1,
 "name": &"quieto",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("6_04lsv")
-}],
-"loop": 1,
-"name": &"risa",
 "speed": 5.0
 }]
 
@@ -63,13 +61,15 @@ script = ExtResource("1_ufglm")
 
 [node name="areaDeteccion" type="Area2D" parent="." unique_id=1615595]
 collision_layer = 0
-collision_mask = 9
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="areaDeteccion" unique_id=1569007277]
-shape = SubResource("RectangleShape2D_7asr5")
+rotation = -0.7853982
+shape = SubResource("CapsuleShape2D_d3qiw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=91302955]
-shape = SubResource("RectangleShape2D_obaep")
+rotation = -0.7853982
+shape = SubResource("CapsuleShape2D_5meaq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1242693768]
 visible = false
@@ -85,10 +85,9 @@ rotation = 3.1415927
 one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1660375272]
-position = Vector2(-10.999999, 0.99999994)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.16, 0.16)
 sprite_frames = SubResource("SpriteFrames_7asr5")
-animation = &"quieto"
+animation = &"ataque2"
 
 [connection signal="body_entered" from="areaDeteccion" to="." method="_on_area_deteccion_body_entered"]
 [connection signal="timeout" from="dispararT" to="." method="_on_disparar_t_timeout"]

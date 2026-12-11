@@ -10,17 +10,25 @@ extends CanvasLayer
 @onready var mensaje: Label = $Mensaje
 @onready var puntuacion: Label = $Puntuacion
 @onready var tiempoE: Label = $Tiempo
+
+@onready var peligro: TextureRect = $peligro
+var tiempo: float = 0
 #Variables
 var segAumentaNivel = [20,60,100,120,150,180,210]
 var nivel = 0
 var cont = 0
-var punt = 0
-var invulnerabilidad = false
-@export var vida = 5
-var vidaDrMedusa = 10
+var puntos = 0
+var antPuntos = 0
+
+@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
+@export var pon:Node
+@export var drMedusa:Node
 @export var condicionVictoria = 100
-var unicavez:bool=true
 var unavez:bool=true
+var detener:bool = false
+var oneshot_puntos: bool = false
+var oneshot_sonido: bool = false
+var contarTiempo: bool = false
 # Otros
 @onready var barraVida: TextureRect = $vidaPon
 @onready var barraVidaDrMedusa: TextureRect = $vidaDrMedusa
@@ -31,17 +39,62 @@ var unavez:bool=true
 func _ready() -> void:
 	Global.juego_terminado = false
 	Global.puntuacion = 0
-	punt = 0
-	puntuacion.text = str(punt)
+	Global.tiempo = 0
+	puntos = 0
+	puntuacion.text = str(puntos)
 	_iniciarTimer()
-	Global.dañoDrMedusa.connect(Callable(self,"_controlador_barra_de_vida_dr_medusa"))
-	Global.enemigo_destruido.connect(Callable(self,"_enemigo_destruido"))
-	Global.pon_daño.connect(Callable(self,"_pon_recibe_daño"))
+	if pon.has_signal("ponDaño"):
+		pon.ponDaño.connect(Callable(self,"_controlador_barra_de_vida_pon"))
+	if drMedusa.has_signal("dañoDrMedusa"):
+		drMedusa.dañoDrMedusa.connect(Callable(self,"_controlador_barra_de_vida_dr_medusa"))
+	Global.enemigo_destruido.connect(_sumar_puntuacion)
+	Global.victoria.connect(_victoria)
+	Global.derrota.connect(_derrota)
+
+func _victoria():
+	_detener_temporizador()
+	Global.tiempo = tiempo
+
+func _derrota():
+	_detener_temporizador()
+
+func _sumar_puntuacion(_puntos: int) -> void:
+	Global.puntuacion += _puntos
+
+func _mostrar_sumar_puntacion() -> void:
+	if Global.puntuacion > puntos and not oneshot_puntos:
+		oneshot_puntos = true
+		puntos += 1
+		puntuacion.text = str(puntos)
+		await get_tree().create_timer(0.02, false).timeout
+		oneshot_puntos = false
+
+func _sonido_incremental() -> void:
+	if Global.puntuacion > puntos and not oneshot_sonido:
+		oneshot_sonido = true
+		audio.play()
+		await get_tree().create_timer(0.23, false).timeout
+		oneshot_sonido = false
 
 func _process(_delta: float) -> void:
-	#_condicion_victoria_p()
-	_cronometro()
+	if not(detener):
+		_cronometro()
+		_temporizador()
+	_mostrar_sumar_puntacion()
+	_sonido_incremental()
 
+func _detener_temporizador():
+	detener = true
+	tiempoJ.stop()
+func _temporizador():
+	tiempo = tiempoJ.time_left
+	contarTiempo = true
+	var minutos: int = int(tiempo) / 60
+	var segundos: int = int(tiempo) % 60
+	# Actualiza el Label usando formato con ceros a la izquierda
+	tiempoE.text = "%02d:%02d" % [minutos, segundos]
+	Global.minutos = minutos
+	Global.segundos = segundos
 func _cronometro():
 	# Calcula el tiempo restante restando el tiempo transcurrido al tiempo total
 	var tiempo_restante: float = tiempoJ.wait_time - tiempoJ.time_left
@@ -49,7 +102,7 @@ func _cronometro():
 	var minutos: int = int(tiempo_restante) / 60
 	var segundos: int = int(tiempo_restante) % 60
 	# Actualiza el Label usando formato con ceros a la izquierda
-	tiempoE.text = "%02d:%02d" % [minutos, segundos]
+	#tiempoE.text = "%02d:%02d" % [minutos, segundos]
 	if int(tiempo_restante) in segAumentaNivel and unavez:
 		nivel+=1
 		Global.aumentarDificultad.emit(nivel)
@@ -59,44 +112,20 @@ func _cronometro():
 		unavez = true
 
 func _mostrar_dificultad_aumentada():
-	mensaje.text='Peligro!!!'
+	peligro.visible = true
+	var tween = create_tween()
+	for i in range(4):
+		tween.tween_property(peligro,"modulate:a",0.5,.20)
+		tween.tween_interval(.1)
+		tween.tween_property(peligro,"modulate:a",255,.20)
 	peligroT.start()
 # esta condicion de derrota es por tiempo
-func _condicion_derrota_t():
-	Global.puntuacion = punt
-	Global.derrota.emit()
 
-# esta condicion de victoria es por puntos
-func _condicion_victoria_p():
-	if punt >= condicionVictoria and unicavez:
-		Global.puntuacion = punt
-		Global.victoria.emit()
-		unicavez = false
 
 func _iniciarTimer():
 	cont+=1
 	mensaje.text = ""
 	inicioT.start()
-
-func _pon_recibe_daño():
-	if invulnerabilidad:
-		await get_tree().create_timer(2.0).timeout
-		invulnerabilidad = false
-		# aparte me parece muy importante que la idea sea esquivar
-		# no destruir, por lo cual ESTA FORMA DE HACER LA LOGICA 
-		# DIFICULTA LA IMPLEMENTACION, la proxima lo cambio
-		# el jugador debe recibir feedback de esto
-	else:
-		vida -= 1
-		_controlador_barra_de_vida_pon()
-		invulnerabilidad = true
-		if vida <= 0:
-			Global.puntuacion = punt
-			Global.derrota.emit()
-
-func _enemigo_destruido(_puntos:int):
-	punt = Global.puntuacion
-	puntuacion.text = str(punt)
 
 func _on_inicio_timer_timeout() -> void:
 	cont+=1
@@ -116,30 +145,33 @@ func _on_inicio_timer_timeout() -> void:
 			$InicioTimer.stop()
 
 func _controlador_barra_de_vida_pon():
-	match vida:
-		0:barraVida.texture = bvp[0]
-		1:barraVida.texture = bvp[1]
-		2:barraVida.texture = bvp[2]
-		3:barraVida.texture = bvp[3]
-		4:barraVida.texture = bvp[4]
-		5:barraVida.texture = bvp[5]
-
-func _controlador_barra_de_vida_dr_medusa(vidaDrMedusa):
-	match vidaDrMedusa:
-		0:barraVidaDrMedusa.texture = bvdm[0]
-		1:barraVidaDrMedusa.texture = bvdm[1]
-		2:barraVidaDrMedusa.texture = bvdm[2]
-		3:barraVidaDrMedusa.texture = bvdm[3]
-		4:barraVidaDrMedusa.texture = bvdm[4]
-		5:barraVidaDrMedusa.texture = bvdm[5]
-		6:barraVidaDrMedusa.texture = bvdm[6]
-		7:barraVidaDrMedusa.texture = bvdm[7]
-		8:barraVidaDrMedusa.texture = bvdm[8]
-		9:barraVidaDrMedusa.texture = bvdm[9]
+	if pon.has_method("fVida"):
+		var vida = pon.fVida()
+		match vida:
+			1:barraVida.texture = bvp[0]
+			2:barraVida.texture = bvp[1]
+			3:barraVida.texture = bvp[2]
+			4:barraVida.texture = bvp[3]
+			
+func _controlador_barra_de_vida_dr_medusa(_vidaDrMedusa):
+	match _vidaDrMedusa:
+		1:barraVidaDrMedusa.texture = bvdm[0]
+		2:barraVidaDrMedusa.texture = bvdm[1]
+		3:barraVidaDrMedusa.texture = bvdm[2]
+		4:barraVidaDrMedusa.texture = bvdm[3]
+		5:barraVidaDrMedusa.texture = bvdm[4]
+		6:barraVidaDrMedusa.texture = bvdm[5]
+		7:barraVidaDrMedusa.texture = bvdm[6]
+		8:barraVidaDrMedusa.texture = bvdm[7]
 
 func _on_tiempo_juego_timeout() -> void:
-	_condicion_derrota_t()
+	if Global.juego_terminado:
+		return
+	tiempo = 0
+	tiempoE.text = "00:00"
+	Global.tiempo = 0
+	Global.derrota.emit()
 
 func _on_peligro_t_timeout() -> void:
-	mensaje.text=''
+	peligro.visible = false
 	peligroT.stop()

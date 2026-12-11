@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://36p6jvu502qk"]
 
-[ext_resource type="Script" uid="uid://beyyxabb3cjvi" path="res://Escenas/nuevo_mundo.gd" id="1_gly1v"]
+[ext_resource type="Script" uid="uid://beyyxabb3cjvi" path="res://Scripts/nuevo_mundo.gd" id="1_gly1v"]
 [ext_resource type="PackedScene" uid="uid://boxdg0ck3mt3x" path="res://Actores/invocador.tscn" id="1_q441t"]
 [ext_resource type="PackedScene" uid="uid://bfr1qv2bbm1we" path="res://Actores/pon.tscn" id="2_qeco3"]
 [ext_resource type="PackedScene" uid="uid://cijiqea28tuva" path="res://Escenas/hud.tscn" id="3_qeco3"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bjteyx1ut0pop" path="res://Actores/dr_medusa.tscn" id="5_ia3o7"]
 [ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="8_adja5"]
 [ext_resource type="PackedScene" uid="uid://boplufmbjn320" path="res://Escenas/menu_pausa.tscn" id="8_ijkox"]
+[ext_resource type="Script" uid="uid://dj3a8ymncoyco" path="res://Scripts/UI/camera_2d_2.gd" id="9_ijkox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_obaep"]
 size = Vector2(100, 2000)
@@ -15,6 +16,8 @@ size = Vector2(100, 2000)
 [node name="nuevoMundo" type="Node2D" unique_id=735072059]
 process_mode = 1
 script = ExtResource("1_gly1v")
+
+[node name="fondo" parent="." unique_id=1375437110 instance=ExtResource("8_adja5")]
 
 [node name="muros" type="Node2D" parent="." unique_id=1983636526]
 
@@ -36,16 +39,15 @@ collision_mask = 0
 position = Vector2(0, 500)
 shape = SubResource("RectangleShape2D_obaep")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=999651959]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=999651959 groups=["camara"]]
 anchor_mode = 0
+script = ExtResource("9_ijkox")
 
 [node name="invocador" parent="." unique_id=1772469373 instance=ExtResource("1_q441t")]
 position = Vector2(391, -90)
 
 [node name="Pon" parent="." unique_id=1275403122 instance=ExtResource("2_qeco3")]
-position = Vector2(391, 803)
-
-[node name="HUD" parent="." unique_id=1808341901 instance=ExtResource("3_qeco3")]
+position = Vector2(391, 848)
 
 [node name="AreaInmune" parent="." unique_id=1190852971 instance=ExtResource("4_eia5m")]
 position = Vector2(385, 0)
@@ -53,6 +55,8 @@ position = Vector2(385, 0)
 [node name="DrMedusa" parent="." unique_id=372033936 instance=ExtResource("5_ia3o7")]
 position = Vector2(114, -102)
 
-[node name="fondo" parent="." unique_id=862529207 instance=ExtResource("8_adja5")]
+[node name="HUD" parent="." unique_id=1808341901 node_paths=PackedStringArray("pon", "drMedusa") instance=ExtResource("3_qeco3")]
+pon = NodePath("../Pon")
+drMedusa = NodePath("../DrMedusa")
 
-[node name="menuPausa" parent="." unique_id=220961745 instance=ExtResource("8_ijkox")]
+[node name="menuPausa" parent="." unique_id=220961745 groups=["pausa"] instance=ExtResource("8_ijkox")]

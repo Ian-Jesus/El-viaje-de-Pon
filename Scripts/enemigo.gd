@@ -1,10 +1,19 @@
 extends CharacterBody2D
 var velocidad = 300
+const PUNTOS = preload("uid://cnrkcno3irvgh")
+
+var puntos:int = 10
 func _ready() -> void:
 	Global.derrota.connect(Callable(self,"destruir"))
 	Global.victoria.connect(Callable(self,"destruir"))
 
+func crear_puntos(_puntos:int):
+	var p = PUNTOS.instantiate()
+	p.iniciar(_puntos,position)
+	get_tree().root.add_child(p)
+
 func destruir():
+	
 	queue_free()
 
 func iniciar(_position,_rotation):
@@ -24,6 +33,8 @@ func _on_area_deteccion_body_entered(body: Node2D) -> void:
 	# Creo que ahora que llamamos a una funcion destruir esta bien, no?
 	if body.has_method("destruir"):
 			body.destruir()
-			Global.enemigo_destruido.emit(10)
+			crear_puntos(puntos)
+			GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.METEORITO_DESTRUIDO)
+			Global.enemigo_destruido.emit(puntos)
 	destruir()
 	

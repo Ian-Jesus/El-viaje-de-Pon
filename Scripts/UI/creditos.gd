@@ -1,0 +1,17 @@
+extends Control
+
+@onready var creditos: VBoxContainer = $VBoxContainer
+@onready var gracias: Label = $Gracias
+
+
+func _ready() -> void:
+	gracias.modulate.a = 0
+	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
+	var tween = create_tween()
+	tween.tween_property(creditos,"position:y",-5200,120)
+	await get_tree().create_timer(115.0).timeout
+	var tween2 = create_tween()
+	tween2.tween_property(gracias,"modulate:a",1,3.0)
+	await get_tree().create_timer(5.0).timeout
+	get_tree().change_scene_to_file("uid://bns1q41lv38yg")
+	

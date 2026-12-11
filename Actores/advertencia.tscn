@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyd2pe77q3m21"]
 
 [ext_resource type="Script" uid="uid://b8ntlpxaevgda" path="res://Scripts/advertencia.gd" id="1_hdxiu"]
-[ext_resource type="Texture2D" uid="uid://c3fxmgmlt5yjv" path="res://Sprites/zonaAdvertencia.png" id="1_yigqg"]
+[ext_resource type="Texture2D" uid="uid://bas2vkwe7g5mb" path="res://Sprites/prototipos/advertencia.png" id="2_hdxiu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s4nbd"]
 size = Vector2(150, 1000)
@@ -15,7 +15,6 @@ shape = SubResource("RectangleShape2D_s4nbd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=616796800]
 modulate = Color(1, 0, 0, 1)
-scale = Vector2(0.08, 0.5)
-texture = ExtResource("1_yigqg")
+texture = ExtResource("2_hdxiu")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

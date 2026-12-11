@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://cxudukuotf4ox"]
+
+[ext_resource type="Script" uid="uid://2em5klu7hl42" path="res://Scripts/audio_manager.gd" id="1_4vir5"]
+[ext_resource type="Script" uid="uid://bjyv5n68ugsml" path="res://Scripts/SoundEffect.gd" id="2_88f8n"]
+[ext_resource type="AudioStream" uid="uid://bjuco6qned0h6" path="res://Sonidos/METEORITO_DESTRUIDO.wav" id="3_h6f7f"]
+[ext_resource type="AudioStream" uid="uid://rsjjr1p3a3f3" path="res://Sonidos/BOMBA_CAYENDO.mp3" id="4_2sx7c"]
+[ext_resource type="AudioStream" uid="uid://b8qxwivw585dx" path="res://Sonidos/BOMBA_EXPLOTA.wav" id="4_h6f7f"]
+[ext_resource type="AudioStream" uid="uid://gqq73n8xnnfq" path="res://Sonidos/BOMBA_MECHA.mp3" id="6_1oqwm"]
+[ext_resource type="AudioStream" uid="uid://brf3gmvq1xo83" path="res://Sonidos/coin.wav" id="6_kotqm"]
+[ext_resource type="AudioStream" uid="uid://cb8i54h20uhvd" path="res://Sonidos/boton.wav" id="7_q50yo"]
+[ext_resource type="AudioStream" uid="uid://bmy3yxsofew4c" path="res://Sonidos/laser.mp3" id="9_3t6ww"]
+[ext_resource type="AudioStream" uid="uid://c270qnhhmq3ew" path="res://Sonidos/GHAST_ROJO_ATAQUE1.mp3" id="9_anim8"]
+[ext_resource type="AudioStream" uid="uid://b84yfts0o3o1n" path="res://Sonidos/GHAST_ROJO_DAÑO.mp3" id="10_2a0kk"]
+[ext_resource type="AudioStream" uid="uid://c4q4bxqcnawph" path="res://Sonidos/GHAST_ROJO_MUERTE.wav" id="11_vi8q6"]
+[ext_resource type="AudioStream" uid="uid://d0qe2oaa3tj" path="res://Sonidos/PON_DAÑO.wav" id="14_431ki"]
+[ext_resource type="AudioStream" uid="uid://d2xcfm2t7pqot" path="res://Sonidos/DRMEDUSA_SACAR_PARAGUAS.wav" id="15_kotqm"]
+[ext_resource type="AudioStream" uid="uid://tebdcvlf38sr" path="res://Sonidos/DRMEDUSA_PARAGUAS.wav" id="16_1oqwm"]
+[ext_resource type="AudioStream" uid="uid://rg41hgk8pjbm" path="res://Sonidos/MUSICA_DE_FONDO.wav" id="16_kotqm"]
+[ext_resource type="AudioStream" uid="uid://cm7lffl48m0uq" path="res://Sonidos/DRMEDUSA_DAÑO.wav" id="17_q50yo"]
+
+[sub_resource type="Resource" id="Resource_4vir5"]
+script = ExtResource("2_88f8n")
+sound_effect = ExtResource("4_2sx7c")
+volumen = -3.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_88f8n"]
+script = ExtResource("2_88f8n")
+type = 1
+sound_effect = ExtResource("4_h6f7f")
+volumen = -3.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_a6102"]
+script = ExtResource("2_88f8n")
+type = 2
+sound_effect = ExtResource("6_1oqwm")
+volumen = -3.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_3qq0w"]
+script = ExtResource("2_88f8n")
+type = 3
+sound_effect = ExtResource("7_q50yo")
+volumen = -2.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_tcaqk"]
+script = ExtResource("2_88f8n")
+limit = 2
+type = 4
+sound_effect = ExtResource("6_kotqm")
+volumen = -5.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_fswfj"]
+script = ExtResource("2_88f8n")
+type = 5
+sound_effect = ExtResource("17_q50yo")
+volumen = 5.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_bduxh"]
+script = ExtResource("2_88f8n")
+type = 6
+sound_effect = ExtResource("16_1oqwm")
+volumen = -5.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_c5jke"]
+script = ExtResource("2_88f8n")
+type = 7
+sound_effect = ExtResource("15_kotqm")
+volumen = -5.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_x63eu"]
+script = ExtResource("2_88f8n")
+type = 8
+sound_effect = ExtResource("9_anim8")
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_2obtn"]
+script = ExtResource("2_88f8n")
+type = 9
+sound_effect = ExtResource("10_2a0kk")
+volumen = -5.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_7h2p7"]
+script = ExtResource("2_88f8n")
+type = 10
+sound_effect = ExtResource("11_vi8q6")
+volumen = -3.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_r2iia"]
+script = ExtResource("2_88f8n")
+type = 11
+sound_effect = ExtResource("9_3t6ww")
+volumen = -10.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_464kb"]
+script = ExtResource("2_88f8n")
+type = 12
+sound_effect = ExtResource("3_h6f7f")
+volumen = -3.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_h6f7f"]
+script = ExtResource("2_88f8n")
+type = 13
+sound_effect = ExtResource("16_kotqm")
+volumen = -7.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_2sx7c"]
+script = ExtResource("2_88f8n")
+type = 14
+sound_effect = ExtResource("14_431ki")
+volumen = -3.0
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[node name="AudioManager" type="Node2D" unique_id=1958144412]
+process_mode = 3
+script = ExtResource("1_4vir5")
+sound_effects = Array[ExtResource("2_88f8n")]([SubResource("Resource_4vir5"), SubResource("Resource_88f8n"), SubResource("Resource_a6102"), SubResource("Resource_3qq0w"), SubResource("Resource_tcaqk"), SubResource("Resource_fswfj"), SubResource("Resource_bduxh"), SubResource("Resource_c5jke"), SubResource("Resource_x63eu"), SubResource("Resource_2obtn"), SubResource("Resource_7h2p7"), SubResource("Resource_r2iia"), SubResource("Resource_464kb"), SubResource("Resource_h6f7f"), SubResource("Resource_2sx7c")])

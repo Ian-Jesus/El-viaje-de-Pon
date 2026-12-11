@@ -15,11 +15,6 @@ collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_l5t4n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=271893212]
-position = Vector2(-6.25, 7.5)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_l5t4n")
-
 [node name="areaDeteccion" type="Area2D" parent="." unique_id=1364154516]
 collision_layer = 0
 
@@ -29,5 +24,10 @@ shape = SubResource("CircleShape2D_obaep")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2122996198]
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_dm7cm")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=271893212]
+position = Vector2(-6.2500005, 7.500001)
+scale = Vector2(0.40000007, 0.40000007)
+texture = ExtResource("2_l5t4n")
 
 [connection signal="body_entered" from="areaDeteccion" to="." method="_on_area_deteccion_body_entered"]

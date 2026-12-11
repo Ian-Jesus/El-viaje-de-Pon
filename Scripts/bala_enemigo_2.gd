@@ -1,5 +1,6 @@
 extends CharacterBody2D
 var velocidad = 350
+@onready var sprite: Sprite2D = $Sprite2D
 
 func iniciar(_position,_rotation):
 	Global.derrota.connect(Callable(self, "destruir"))
@@ -14,6 +15,7 @@ func destruir():
 func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 	if collision:
+		sprite.scale = Vector2(1,-1) * sprite.scale
 		velocity = velocity.bounce(collision.get_normal())
 		if collision.get_collider().has_method("hit"):
 			collision.get_collider().hit()

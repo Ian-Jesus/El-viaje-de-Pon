@@ -1,9 +1,12 @@
 extends CharacterBody2D
 # Los cambios de direccion los hace cuando quiere
-const bala2 = preload("uid://pt5bc7kdwwm7")
+const BALA2 = preload("uid://pt5bc7kdwwm7")
+const PUNTOS = preload("uid://cnrkcno3irvgh")
+var puntos = 50
 @onready var dispararT: Timer = $dispararT
 @onready var areaDeteccion: Area2D = $areaDeteccion
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 var contar:int = 1
 var oneshot:bool=true
 var vidaEnemiga = 5
@@ -22,7 +25,8 @@ func cambio_de_patron():
 func disparo():
 	sprite.play("ataque")
 	await get_tree().create_timer(0.9,false).timeout
-	var b2 = bala2.instantiate()
+	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.GHAST_ROJO_ATAQUE1)
+	var b2 = BALA2.instantiate()
 	b2.iniciar($Marker2D.global_position,PI)
 	get_tree().root.add_child(b2)
 	sprite.play("quieto")
@@ -41,22 +45,31 @@ func _on_disparar_t_timeout() -> void:
 	disparo()
 	dispararT.start()
 
+func crear_puntos(_puntos:int):
+	var p = PUNTOS.instantiate()
+	p.iniciar(_puntos,position)
+	get_tree().root.add_child(p)
+	
 func destruir():
+	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.GHAST_ROJO_MUERTE)
+	await crear_puntos(puntos)
 	queue_free()
+
 
 func _on_area_deteccion_body_entered(body: Node2D) -> void:
 	if contar < vidaEnemiga:
 		contar += 1
+		GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.GHAST_ROJO_DAÑO)
 		sprite.play("dañado")
 		body.destruir()
 # Dudo un poco que sea de buena programacion destruir los dos objetos desde el script de uno... 
 	elif contar == vidaEnemiga:
 		if body.has_method("destruir"):
 			body.destruir()
-		Global.enemigo_destruido.emit(50)
+		Global.enemigo_destruido.emit(puntos)
 		destruir()
 
-func _on_area_deteccion_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_area_deteccion_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area.is_in_group("inmune") and oneshot:
 		oneshot=false
 		cambio_de_patron()

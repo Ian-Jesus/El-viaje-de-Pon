@@ -1,19 +1,12 @@
 [gd_scene format=3 uid="uid://bke8757iwyrpj"]
 
-[ext_resource type="Texture2D" uid="uid://bw4wv1w3ijrca" path="res://Sprites/pexels-alexandrep-junior-7736089.jpg" id="1_fdthr"]
+[ext_resource type="Texture2D" uid="uid://c3xs0fs8bo368" path="res://Sprites_Finales/Fondo.png" id="1_ubx4b"]
+[ext_resource type="Script" uid="uid://c64bp1vcrv0tb" path="res://Scripts/UI/fondo.gd" id="1_ygho3"]
 
-[node name="fondo" type="CanvasLayer" unique_id=862529207]
-layer = -1
+[node name="fondo" type="Parallax2D" unique_id=1375437110]
+autoscroll = Vector2(0, -1)
+script = ExtResource("1_ygho3")
 
-[node name="Fondo" type="TextureRect" parent="." unique_id=2035034871]
-custom_maximum_size = Vector2(1157.5, 2058)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -72.0
-offset_top = -953.0
-offset_right = 317.5
-offset_bottom = 81.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_fdthr")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=577106161]
+position = Vector2(363, -970)
+texture = ExtResource("1_ubx4b")

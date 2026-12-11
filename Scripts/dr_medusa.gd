@@ -12,13 +12,16 @@ extends CharacterBody2D
 
 var minTiempo = 7.0
 var maxTiempo = 10.0
-var primeraVez = 40.0
+@export var primeraVez = 40.0
 var velocidadBase: float = 333.3
 # Puedo ver temas de velocidad para ver que tan aleatorio aparece, o directamente crearlo en una posicion aleatoria.
 @onready var timerAtaque: Timer = $dispararT
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var areaDeteccion: Area2D = $areaDeteccion
+
 var contar:int = 1
-var vida = 10
+@export var vida = 9
+signal dañoDrMedusa(vida:int)
 # Actores guardados
 const ADVERTENCIA = preload("uid://dyd2pe77q3m21")
 const TENTACULO = preload("uid://c3yapkk2aa71y")
@@ -56,6 +59,20 @@ func _physics_process(delta):
 		if collision.get_collider().has_method("hit"):
 			collision.get_collider().hit()
 
+func recibir_daño(_body):
+	if contar < vida:
+		dañoDrMedusa.emit(vida - contar)
+		contar += 1
+		if not (estadoActual == estadoM.ataque3):
+			GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.DRMEDUSA_DAÑO)
+			sprite.play("dañado")
+		if _body.has_method("destruir"):
+			_body.destruir()
+	elif contar == vida:
+		if _body.has_method("destruir"):
+			_body.destruir()
+		morir()
+
 func destruir():
 	if is_queued_for_deletion():
 		return
@@ -64,7 +81,6 @@ func destruir():
 func morir():
 	if is_queued_for_deletion():
 		return
-	Global.dañoDrMedusa.emit(0)
 	Global.enemigo_destruido.emit(300)
 	Global.victoria.emit()
 	queue_free()
@@ -107,19 +123,17 @@ func cambio_estado() -> void: # Ejecuta las acciones de los distintos estados
 	elif estadoActual == estadoM.emote:
 		await emote()
 		volver_nexo()
-	elif estadoActual == estadoM.derrota:
-		destruir()
-	elif estadoActual == estadoM.victoria:
-		destruir()
 
 #endregion
 
 #region Ataques
 
 func aparecer():
+	sprite.play("quieto")
 	velocity = Vector2(0,0)
 	velocity = Vector2(0, 200)
 	await get_tree().create_timer(1.0,false).timeout
+	areaDeteccion.set_collision_mask_value(1,true)
 	velocity = Vector2(0,0)
 func ocultar():
 	velocity = Vector2(0,-200)
@@ -129,7 +143,7 @@ func ocultar():
 
 func ataque1():
 	await aparecer()
-	sprite.play("ataque")
+	sprite.play("ataque1")
 	crear_tentaculo()
 	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
@@ -146,7 +160,7 @@ func crear_tentaculo():
 
 func ataque2():
 	await aparecer()
-	sprite.play("risa")
+	sprite.play("ataque2")
 	crear_bomba()
 	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
@@ -158,7 +172,8 @@ func crear_bomba():
 
 func ataque3():
 	await aparecer()
-	sprite.play("quieto")
+	sprite.play("ataque2")
+	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.DRMEDUSA_SACAR_PARAGUAS)
 	crear_paraguas()
 	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
@@ -172,7 +187,7 @@ func crear_paraguas():
 
 func emote():
 	await aparecer()
-	sprite.play("emote")
+	sprite.play("quieto")
 	await get_tree().create_timer(4.0,false).timeout
 	await ocultar()
 #endregion
@@ -180,8 +195,8 @@ func emote():
 #region Otros
 
 func _on_disparar_t_timeout() -> void:
-	estadoActual = estadoM.ataque1
-	#cambiar_actual()
+	#estadoActual = estadoM.ataque1
+	cambiar_actual()
 	await cambio_estado()
 	timerAtaque.wait_time = randf_range(minTiempo, maxTiempo)
 	timerAtaque.start()
@@ -203,13 +218,4 @@ func todo():
 
 
 func _on_area_deteccion_body_entered(body: Node2D) -> void:
-	if contar < vida:
-		Global.dañoDrMedusa.emit(vida - contar)
-		contar += 1
-		sprite.play("dañado")
-		if body.has_method("destruir"):
-			body.destruir()
-	elif contar == vida:
-		if body.has_method("destruir"):
-			body.destruir()
-		morir()
+	recibir_daño(body)

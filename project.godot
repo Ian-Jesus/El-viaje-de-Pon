@@ -17,13 +17,14 @@ config/icon="res://Sprites/icon.svg"
 
 [autoload]
 
-Global="*uid://dcs27hx2nlqto"
+Global="*uid://dac2sursjpudt"
+GAudio="*uid://cxudukuotf4ox"
 
 [display]
 
 window/size/viewport_width=768
 window/size/viewport_height=1024
-window/size/mode=2
+window/size/initial_position=Vector2i(-300, 0)
 window/stretch/mode="canvas_items"
 
 [file_customization]
@@ -32,8 +33,15 @@ folder_colors={
 "res://Actores/": "purple",
 "res://Escenas/": "red",
 "res://Scripts/": "green",
-"res://Sprites/": "blue"
+"res://Sonidos/": "orange",
+"res://Sprites/": "blue",
+"res://Sprites_Finales/": "pink"
 }
+
+[global_group]
+
+camara=""
+pausa=""
 
 [input]
 

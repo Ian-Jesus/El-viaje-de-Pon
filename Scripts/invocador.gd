@@ -30,8 +30,6 @@ func invocarEnemigo2(_nivel):
 		await get_tree().create_timer(6.5,false).timeout
 		demorai.start()
 
-	
-
 func aumentaVelocidad(_nivel):
 	invocarEnemigo2(_nivel)
 	demorai.set_wait_time(funx(_nivel))

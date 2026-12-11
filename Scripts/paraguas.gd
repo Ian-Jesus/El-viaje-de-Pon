@@ -3,7 +3,7 @@ const bala2 = preload("uid://pt5bc7kdwwm7")
 @onready var marker_2d: Marker2D = $Marker2D
 
 func iniciar():
-	position = Vector2(60, 140)  # offset relativo a DrMedusa, ajustalo a tu gusto
+	position = Vector2(20,100)  # offset relativo a DrMedusa, ajustalo a tu gusto
 
 func destruir():
 	queue_free()
@@ -23,5 +23,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if body == get_parent():
 		return
 	if body.has_method("destruir"):
+		GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.DRMEDUSA_PARAGUAS)
 		body.destruir()
 	disparo.call_deferred()

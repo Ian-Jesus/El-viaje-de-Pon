@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://b15cbht3i0m87"]
+
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="1_2qxk8"]
+[ext_resource type="Script" uid="uid://br5w7gbjdbn55" path="res://Scripts/UI/creditos.gd" id="1_ibhlq"]
+
+[node name="Creditos" type="Control" unique_id=322661027]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ibhlq")
+
+[node name="fondo" parent="." unique_id=1375437110 instance=ExtResource("1_2qxk8")]
+
+[node name="Panel" type="Panel" parent="." unique_id=1571591984]
+modulate = Color(0.5330367, 0.5330367, 0.5330367, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gracias" type="Label" parent="." unique_id=1202393026]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -73.0
+offset_right = 237.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9392458, 0.96263295, 0.9999996, 1)
+theme_override_font_sizes/font_size = 52
+text = "MUCHAS GRACIAS 
+POR JUGAR"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1074067570]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = 1024.0
+offset_right = 384.0
+offset_bottom = 4805.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Juego" type="Label" parent="VBoxContainer" unique_id=1736279269]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 42
+text = "Un juego de:
+Ian Jesus Rodriguez Martinez
+Sabina D. Miqueo"
+horizontal_alignment = 1
+
+[node name="Juego2" type="Label" parent="VBoxContainer" unique_id=1519286228]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 42
+text = "Personajes Originales de:
+Sabina D. Miqueo"
+horizontal_alignment = 1
+
+[node name="Testers4" type="Label" parent="VBoxContainer" unique_id=878570834]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 42
+text = "Testers"
+
+[node name="Testers2" type="Label" parent="VBoxContainer" unique_id=875868383]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+theme_override_font_sizes/font_size = 32
+text = "Muchas gracias a mis amigos
+ que probaron mi juego y 
+me compartieron sus 
+criticas constructivas
+Sin ellas no hubiera sido
+posible avanzar tan rapido"
+horizontal_alignment = 1
+
+[node name="Testers3" type="Label" parent="VBoxContainer" unique_id=18552154]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = "Alejo Bidal
+Juan Schenfeld
+Lautaro Guiffrey
+Ramiro Barcos
+Luca Pierotti
+Gonzalo Tournour
+Ulises Cheveste"
+horizontal_alignment = 1
+
+[node name="Diseño" type="Label" parent="VBoxContainer" unique_id=1747118824]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 42
+text = "Diseño"
+horizontal_alignment = 1
+
+[node name="Diseño3" type="Label" parent="VBoxContainer" unique_id=1746191479]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+theme_override_font_sizes/font_size = 32
+text = "agradezco infinitamente a mi novia
+por hacer los modelos finales 
+para el juego, estan muy 
+hermosos y espero poder 
+seguir trabajando con ella"
+horizontal_alignment = 1
+
+[node name="Diseño2" type="Label" parent="VBoxContainer" unique_id=1845654622]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = "Bocetos: 
+Ian Jesus Rodriguez Martinez
+Sprites y Diseño:
+ Sabina D. Miqueo"
+horizontal_alignment = 1
+
+[node name="Design" type="Label" parent="VBoxContainer" unique_id=1485222994]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 52
+text = "Design & Narrative"
+horizontal_alignment = 1
+
+[node name="Developer2" type="Label" parent="VBoxContainer" unique_id=457163393]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 38
+text = "Game Design:
+IAN JESUS RODRIGUEZ MARTINEZ
+Level Designer:
+IAN JESUS RODRIGUEZ MARTINEZ
+Systems Designer:
+IAN JESUS RODRIGUEZ MARTINEZ
+Combat Designer:
+IAN JESUS RODRIGUEZ MARTINEZ
+UI/UX Designer:
+IAN JESUS RODRIGUEZ MARTINEZ
+Narrative Designer:
+IAN JESUS RODRIGUEZ MARTINEZ"
+horizontal_alignment = 1
+
+[node name="Programming" type="Label" parent="VBoxContainer" unique_id=328010900]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 52
+text = "Programming & Tech"
+horizontal_alignment = 1
+
+[node name="Developer4" type="Label" parent="VBoxContainer" unique_id=1692216260]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Gameplay Programmer:
+IAN JESUS RODRIGUEZ MARTINEZ
+Tools Programmer: 
+IAN JESUS RODRIGUEZ MARTINEZ
+AI Programmer: 
+IAN JESUS RODRIGUEZ MARTINEZ"
+horizontal_alignment = 1
+
+[node name="Audio" type="Label" parent="VBoxContainer" unique_id=850366087]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 52
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="Developer7" type="Label" parent="VBoxContainer" unique_id=238051113]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = "Banda Sonora:
+edtijo - FreeSounds
+Audio Director: 
+IAN JESUS RODRIGUEZ MARTINEZ
+Sound Designer: 
+IAN JESUS RODRIGUEZ MARTINEZ
+Audio Programmer:
+IAN JESUS RODRIGUEZ MARTINEZ"
+horizontal_alignment = 1
+
+[node name="QA" type="Label" parent="VBoxContainer" unique_id=814245738]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 52
+text = "QA, Production & Publishing"
+horizontal_alignment = 1
+
+[node name="Developer9" type="Label" parent="VBoxContainer" unique_id=1171469024]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "QA Tester:
+IAN JESUS RODRIGUEZ MARTINEZ
+QA Automation Engineer: 
+IAN JESUS RODRIGUEZ MARTINEZ
+Game Producer:
+IAN JESUS RODRIGUEZ MARTINEZ
+Community Manager: 
+IAN JESUS RODRIGUEZ MARTINEZ"
+horizontal_alignment = 1
+
+[node name="Agradecimientos" type="Label" parent="VBoxContainer" unique_id=68075161]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7176471, 0.49411765, 0.6313726, 1)
+theme_override_font_sizes/font_size = 52
+text = "Agradecimientos especiales:"
+horizontal_alignment = 1
+
+[node name="Developer11" type="Label" parent="VBoxContainer" unique_id=1585308877]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "A todos mis amigos, a mi novia 
+y a mi familia que me apoyaron 
+en el desarrollo del juego
+"
+horizontal_alignment = 1

@@ -19,6 +19,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Arriba" type="TextureRect" parent="Botones" unique_id=1278481051]
+visible = false
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 0
 offset_left = 107.0
@@ -28,6 +29,7 @@ offset_bottom = 491.0
 texture = ExtResource("1_cpfte")
 
 [node name="ataque" type="TextureRect" parent="Botones" unique_id=1668223997]
+visible = false
 custom_maximum_size = Vector2(150, 150)
 layout_mode = 0
 offset_left = 446.0
