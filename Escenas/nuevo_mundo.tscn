@@ -48,12 +48,15 @@ position = Vector2(391, -90)
 
 [node name="Pon" parent="." unique_id=1275403122 instance=ExtResource("2_qeco3")]
 position = Vector2(391, 848)
+vida = 1
 
 [node name="AreaInmune" parent="." unique_id=1190852971 instance=ExtResource("4_eia5m")]
 position = Vector2(385, 0)
 
 [node name="DrMedusa" parent="." unique_id=372033936 instance=ExtResource("5_ia3o7")]
 position = Vector2(114, -102)
+primeraVez = 2.0
+vida = 1
 
 [node name="HUD" parent="." unique_id=1808341901 node_paths=PackedStringArray("pon", "drMedusa") instance=ExtResource("3_qeco3")]
 pon = NodePath("../Pon")

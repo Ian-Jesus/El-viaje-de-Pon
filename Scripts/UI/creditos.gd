@@ -3,7 +3,6 @@ extends Control
 @onready var creditos: VBoxContainer = $VBoxContainer
 @onready var gracias: Label = $Gracias
 
-
 func _ready() -> void:
 	gracias.modulate.a = 0
 	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
@@ -17,4 +16,9 @@ func _ready() -> void:
 	
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
+		GAudio.destroy_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
 		get_tree().change_scene_to_file("uid://bns1q41lv38yg")
+	elif Input.is_action_pressed("ui_accept"):
+		Engine.time_scale = 2.5
+	elif Input.is_action_just_released("ui_accept"):
+		Engine.time_scale = 1.0

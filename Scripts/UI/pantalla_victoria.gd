@@ -11,7 +11,9 @@ var total:int = 0
 var recorrer:int = 0
 var oneshot_puntos = false
 var oneshot_record = false
-# Called when the node enters the scene tree for the first time.
+var fin_recorrer = false
+var stop = false
+
 func _ready() -> void:
 	tiempo = Global.tiempo
 	puntos = Global.puntuacion
@@ -23,12 +25,17 @@ func _ready() -> void:
 	Global.puntuacion = total
 	Global.elemento["puntuacion"] = total
 	Global.guardar_max_puntuacion()
-func _process(delta: float) -> void:
+
+func _process(_delta: float) -> void:
 	_mostrar_sumar_puntacion()
-	_cambiar_record()
-	
+
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_accept"):
+		stop = true
+		num_total.text = str(total)
+
 func _mostrar_sumar_puntacion() -> void:
-	if total > recorrer and not oneshot_puntos:
+	if total > recorrer and not oneshot_puntos and not stop:
 		oneshot_puntos = true
 		recorrer += 10
 		minutos.text = "(%02d:%02d)" % [Global.minutos, Global.segundos]
@@ -37,23 +44,23 @@ func _mostrar_sumar_puntacion() -> void:
 		GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
 		await get_tree().create_timer(0.02, false).timeout
 		oneshot_puntos = false
+	elif stop or (total <= recorrer and not (fin_recorrer)):
+		_cambiar_record()
+		fin_recorrer = true
 
 func _cambiar_record():
-	if puntos == Global.datos_max["max"] and not (oneshot_record):
+	if total == Global.datos_max["max"] and not (oneshot_record):
 		oneshot_record = true
-		var tiempo = 0.4
+		var lTiempo = 0.4
 		var tween = create_tween()
-		#for i in range(2):
-		print(num_record.scale)
-		tween.tween_property(num_record,"scale",Vector2(2,2),tiempo)
-		tween.tween_interval(tiempo)
-		print(num_record.scale)
-		tween.tween_property(num_record,"scale",Vector2(1,1),tiempo)
-		tween.tween_interval(tiempo)
-		print(num_record.scale)
+		tween.tween_property(num_record,"scale",Vector2(2,2),lTiempo)
+		tween.tween_interval(lTiempo)
+		tween.tween_property(num_record,"scale",Vector2(1,1),lTiempo)
+		tween.tween_interval(lTiempo)
 		num_record.text = str(Global.datos_max["max"])
 
 func _on_line_edit_text_submitted(text: String) -> void:
-	Global.elemento["nombre"] = text
-	Global.guardar_top10()
-	get_tree().change_scene_to_file("uid://dmsd4x8l24y4u")
+	if fin_recorrer:
+		Global.elemento["nombre"] = text
+		Global.guardar_top10()
+		get_tree().change_scene_to_file("uid://dmsd4x8l24y4u")
