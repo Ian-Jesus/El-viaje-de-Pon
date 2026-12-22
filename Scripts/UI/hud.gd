@@ -38,7 +38,6 @@ var contarTiempo: bool = false
 @export var bvdm: Array[Resource] = []
 func _ready() -> void:
 	Global.juego_terminado = false
-	Global.puntuacion = 0
 	Global.tiempo = 0
 	puntos = 0
 	puntuacion.text = str(puntos)
@@ -59,10 +58,10 @@ func _derrota():
 	_detener_temporizador()
 
 func _sumar_puntuacion(_puntos: int) -> void:
-	Global.puntuacion += _puntos
+	ControladorPuntuacion.puntuacion += _puntos
 
 func _mostrar_sumar_puntacion() -> void:
-	if Global.puntuacion > puntos and not oneshot_puntos:
+	if ControladorPuntuacion.puntuacion > puntos and not oneshot_puntos:
 		oneshot_puntos = true
 		puntos += 1
 		puntuacion.text = str(puntos)
@@ -70,7 +69,7 @@ func _mostrar_sumar_puntacion() -> void:
 		oneshot_puntos = false
 
 func _sonido_incremental() -> void:
-	if Global.puntuacion > puntos and not oneshot_sonido:
+	if ControladorPuntuacion.puntuacion > puntos and not oneshot_sonido:
 		oneshot_sonido = true
 		audio.play()
 		await get_tree().create_timer(0.23, false).timeout

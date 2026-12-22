@@ -13,18 +13,24 @@ var oneshot_puntos = false
 var oneshot_record = false
 var fin_recorrer = false
 var stop = false
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	tiempo = Global.tiempo
-	puntos = Global.puntuacion
-	num_puntos.text = str(Global.puntuacion)
+	obtener_datos()
+	inicio_muestra()
+	total = puntos + (0 * Global.tiempo)
+	ControladorPuntuacion.set_puntuacion(total)
+	ControladorPuntuacion.set_elemento_puntuacion(total)
+	ControladorPuntuacion.guardar_max_puntuacion()
+
+func inicio_muestra():
+	num_puntos.text = str(ControladorPuntuacion.puntuacion)
 	num_total.text = "0"
 	num_tiempo.text = str("50 x ",tiempo)
-	num_record.text= str(Global.datos_max["max"])
-	total = puntos + (50 * Global.tiempo)
-	Global.puntuacion = total
-	Global.elemento["puntuacion"] = total
-	Global.guardar_max_puntuacion()
+	num_record.text= str(ControladorPuntuacion.get_maximo())
+
+func obtener_datos():
+	tiempo = Global.tiempo
+	puntos = ControladorPuntuacion.get_puntuacion()
 
 func _process(_delta: float) -> void:
 	_mostrar_sumar_puntacion()
@@ -49,7 +55,7 @@ func _mostrar_sumar_puntacion() -> void:
 		fin_recorrer = true
 
 func _cambiar_record():
-	if total == Global.datos_max["max"] and not (oneshot_record):
+	if total == ControladorPuntuacion.get_maximo() and not (oneshot_record):
 		oneshot_record = true
 		var lTiempo = 0.4
 		var tween = create_tween()
@@ -57,10 +63,10 @@ func _cambiar_record():
 		tween.tween_interval(lTiempo)
 		tween.tween_property(num_record,"scale",Vector2(1,1),lTiempo)
 		tween.tween_interval(lTiempo)
-		num_record.text = str(Global.datos_max["max"])
+		num_record.text = str(ControladorPuntuacion.get_maximo())
 
 func _on_line_edit_text_submitted(text: String) -> void:
 	if fin_recorrer:
-		Global.elemento["nombre"] = text
-		Global.guardar_top10()
+		ControladorPuntuacion.elemento["nombre"] = text
+		ControladorPuntuacion.guardar_top10()
 		get_tree().change_scene_to_file("uid://dmsd4x8l24y4u")

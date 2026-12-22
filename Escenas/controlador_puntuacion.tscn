@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cuc64mbx4r7yr"]
+
+[ext_resource type="Script" uid="uid://ujud3hsun0w1" path="res://Scripts/Controladores/controlador_puntuacion.gd" id="1_eltpb"]
+
+[node name="ControladorPuntuacion" type="Node" unique_id=893840902]
+script = ExtResource("1_eltpb")

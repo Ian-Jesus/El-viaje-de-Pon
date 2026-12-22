@@ -45,7 +45,7 @@ func disparo():
 	# "Muzzle" is a Marker2D placed at the barrel of the gun.
 	if not oneshotd:
 		oneshotd=true
-		await get_tree().create_timer(0.70,false).timeout
+		await get_tree().create_timer(0.70,false).timeout #.7
 	if not oneshot:
 		oneshot=true
 		sprite.play("ataca")
@@ -54,7 +54,7 @@ func disparo():
 		b.iniciar($Marker2D.global_position)
 		get_tree().root.add_child(b)
 		puede_disparar = false
-		await get_tree().create_timer(0.75,false).timeout
+		await get_tree().create_timer(0.20,false).timeout #.75
 		puede_disparar = true
 		oneshot=false
 

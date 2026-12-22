@@ -5,7 +5,7 @@ const BOMBA = preload("uid://c8aqt8ixb7whn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.puntuacion = 0
+	Engine.time_scale = 2.0
 	Global.derrota.connect(terminar_musica)
 	Global.victoria.connect(terminar_musica)
 	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)

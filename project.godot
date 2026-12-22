@@ -19,6 +19,7 @@ config/icon="res://Sprites/icon.svg"
 
 Global="*uid://dac2sursjpudt"
 GAudio="*uid://cxudukuotf4ox"
+ControladorPuntuacion="*uid://cuc64mbx4r7yr"
 
 [display]
 
