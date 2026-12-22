@@ -11,7 +11,7 @@ func _ready() -> void:
 	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
 	var b = BOTONES.instantiate()
 	add_child(b)
-	await get_tree().create_timer(10.2,false).timeout
+	await get_tree().create_timer(5.2,false).timeout
 	crear_bomba()
 
 func terminar_musica():

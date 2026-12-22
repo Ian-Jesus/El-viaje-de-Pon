@@ -6,7 +6,7 @@ extends CanvasLayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	await movimientoPon()
-	await get_tree().create_timer(10.0,false).timeout
+	await get_tree().create_timer(5.0,false).timeout
 	destruir()
 
 func movimientoPon():

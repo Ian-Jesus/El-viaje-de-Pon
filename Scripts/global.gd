@@ -7,6 +7,7 @@ signal enemigo_destruido(_puntos:int)
 signal derrota
 signal victoria
 signal aumentarDificultad(nivelDificultad:int)
+var automatico:bool = false
 var oneshot:bool=false
 var puntuacion:int = 0
 var tiempo:int = 0
@@ -68,7 +69,6 @@ var top10:Dictionary= {
 func _ready() -> void:
 	cargar_max_puntuacion()
 	cargar_top10()
-	print(top10)
 	#reiniciar_top10()
 	#reiniciar_max_puntuacion()
 	derrota.connect(Callable(self,"_derrota"))

@@ -16,7 +16,8 @@ var oneshotd:bool=false
 
 
 func _physics_process(_delta):
-	disparo()
+	if Global.automatico:
+		disparo()
 	movimiento()
 	move_and_slide()
 
@@ -36,8 +37,8 @@ func movimiento():
 		velocity.x = direction * velocidad
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidad)
-	#if Input.is_action_pressed("ata") and puede_disparar:
-	#	disparo()
+	if Input.is_action_pressed("ata") and puede_disparar and not Global.automatico:
+		disparo()
 		
 
 func disparo():

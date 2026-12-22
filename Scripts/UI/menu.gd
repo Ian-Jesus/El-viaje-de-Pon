@@ -21,3 +21,11 @@ func _on_salir_pressed() -> void:
 func _on_creditos_pressed() -> void:
 	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.BOTON)
 	get_tree().change_scene_to_file("uid://b15cbht3i0m87")
+
+
+func _on_check_box_toggled(estado: bool) -> void:
+	if estado:
+		Global.automatico = true
+	else:
+		Global.automatico = false
+	print(estado)
