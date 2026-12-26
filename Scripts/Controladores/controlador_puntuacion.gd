@@ -69,6 +69,7 @@ func _ready() -> void:
 
 func reiniciar():
 	puntuacion = 0
+	Engine.time_scale = 1.0
 func get_puntuacion() -> int:
 	return puntuacion
 func set_puntuacion(nueva_puntuacion):
@@ -113,7 +114,7 @@ func reiniciar_top10():
 	archivo = null
 
 func guardar_top10():
-	print(elemento)
+	#print(elemento)
 	var num = 0
 	if puntuacion > top10["10"]["puntuacion"]:
 		while not num == 10 and puntuacion >= top10[str(10-num)]["puntuacion"]:

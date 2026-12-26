@@ -7,7 +7,8 @@ func _on_jugar_pressed() -> void:
 	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.BOTON)
 	#get_tree().change_scene_to_file("uid://11gn60upxtxv") # Prólogo
 	Global.reiniciar.emit()
-	get_tree().change_scene_to_file( "uid://36p6jvu502qk") # Juego
+	get_tree().change_scene_to_file("uid://b1p6tj53lj6a0") # Menu Juego
+	# get_tree().change_scene_to_file( "uid://36p6jvu502qk") # Juego
 
 
 func _on_opciones_pressed() -> void:

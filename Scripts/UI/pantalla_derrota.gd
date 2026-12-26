@@ -17,7 +17,11 @@ var stop = false
 func _ready() -> void:
 	obtener_datos()
 	inicio_muestra()
-	total = puntos + (0 * Global.tiempo)
+	if Global.infinito:
+		total = puntos + (50 * Global.tiempo)
+	else:
+		total = puntos + (0 * Global.tiempo)
+	
 	ControladorPuntuacion.set_puntuacion(total)
 	ControladorPuntuacion.set_elemento_puntuacion(total)
 	ControladorPuntuacion.guardar_max_puntuacion()

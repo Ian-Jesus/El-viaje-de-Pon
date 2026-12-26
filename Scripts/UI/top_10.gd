@@ -17,7 +17,10 @@ func _ready() -> void:
 
 func _on_reiniciar_pressed() -> void:
 	Global.reiniciar.emit()
-	get_tree().change_scene_to_file("uid://36p6jvu502qk")
+	if Global.infinito:
+		get_tree().change_scene_to_file( "uid://bkaraam4me3nv")
+	else:
+		get_tree().change_scene_to_file("uid://36p6jvu502qk")
 
 func _on_salir_pressed() -> void:
 	get_tree().change_scene_to_file("uid://bns1q41lv38yg")

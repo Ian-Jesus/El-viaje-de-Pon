@@ -15,28 +15,38 @@ extends CanvasLayer
 var tiempo: float = 0
 #Variables
 var segAumentaNivel = [20,60,100,120,150,180,210]
+const lapso = 20
 var nivel = 0
 var cont = 0
 var puntos = 0
 var antPuntos = 0
+var mod = 0
+var mod5 = 0
 
 @onready var audio: AudioStreamPlayer = $AudioStreamPlayer
 @export var pon:Node
 @export var drMedusa:Node
+@export var tiempoJuego:int
 @export var condicionVictoria = 100
 var unavez:bool=true
 var detener:bool = false
 var oneshot_puntos: bool = false
 var oneshot_sonido: bool = false
 var contarTiempo: bool = false
+var segundos=0
+var minutos=0
 # Otros
 @onready var barraVida: TextureRect = $vidaPon
 @onready var barraVidaDrMedusa: TextureRect = $vidaDrMedusa
-
+@onready var tiempo_aumentar: float = 0
 # Preloads
 @export var bvp: Array[Resource] = []
 @export var bvdm: Array[Resource] = []
 func _ready() -> void:
+	if tiempoJuego == -1:
+		Global.infinito = true
+		tiempoJ.stop()
+	tiempoJ.wait_time = tiempoJuego
 	Global.juego_terminado = false
 	Global.tiempo = 0
 	puntos = 0
@@ -51,11 +61,12 @@ func _ready() -> void:
 	Global.derrota.connect(_derrota)
 
 func _victoria():
-	_detener_temporizador()
+	_detener()
 	Global.tiempo = tiempo
 
 func _derrota():
-	_detener_temporizador()
+	_detener()
+	Global.tiempo = tiempo
 
 func _sumar_puntuacion(_puntos: int) -> void:
 	ControladorPuntuacion.puntuacion += _puntos
@@ -76,38 +87,65 @@ func _sonido_incremental() -> void:
 		oneshot_sonido = false
 
 func _process(_delta: float) -> void:
-	if not(detener):
-		_cronometro()
-		_temporizador()
+	controladorTiempo(_delta)
 	_mostrar_sumar_puntacion()
 	_sonido_incremental()
 
-func _detener_temporizador():
+func controladorTiempo(_delta):
+	if not(detener):
+		if Global.infinito:
+			_cronometro(_delta)
+		else:
+			_temporizador()
+		aumentar_dificultad_lapso()
+func _detener():
 	detener = true
 	tiempoJ.stop()
+
 func _temporizador():
 	tiempo = tiempoJ.time_left
 	contarTiempo = true
-	var minutos: int = int(tiempo) / 60
-	var segundos: int = int(tiempo) % 60
-	# Actualiza el Label usando formato con ceros a la izquierda
+	minutos = int(tiempo) / 60
+	segundos = int(tiempo) % 60
+	tiempo_aumentar = segundos
+	_mostrar_tiempo(minutos,segundos)
+func _cronometro(delta):
+	segundos += delta
+	tiempo_aumentar = segundos
+	if segundos >= 60:
+		segundos = 0
+		minutos+=1
+	tiempo = segundos + (minutos*60)
+	_mostrar_tiempo(minutos,segundos)
+
+func _mostrar_tiempo(minutos,segundos):
+	#print("min: ", minutos, " seg: ", segundos)
 	tiempoE.text = "%02d:%02d" % [minutos, segundos]
 	Global.minutos = minutos
 	Global.segundos = segundos
-func _cronometro():
-	# Calcula el tiempo restante restando el tiempo transcurrido al tiempo total
-	var tiempo_restante: float = tiempoJ.wait_time - tiempoJ.time_left
-	# Da formato al texto para mostrar minutos y segundos (MM:SS)
-	var minutos: int = int(tiempo_restante) / 60
-	var segundos: int = int(tiempo_restante) % 60
-	# Actualiza el Label usando formato con ceros a la izquierda
-	#tiempoE.text = "%02d:%02d" % [minutos, segundos]
-	if int(tiempo_restante) in segAumentaNivel and unavez:
+
+func aumentar_dificultad_lapso():
+	if int(tiempo_aumentar) == 0:
+		mod = 1
+	else:
+		mod = int(tiempo_aumentar) % lapso
+	
+	mod5 = (int(tiempo_aumentar) - 5) % lapso
+	if mod == 0 and unavez:
 		nivel+=1
 		Global.aumentarDificultad.emit(nivel)
 		_mostrar_dificultad_aumentada()
 		unavez = false
-	elif int(tiempo_restante-5) in segAumentaNivel and not(unavez):
+	elif mod5 == 0 and not(unavez):
+		unavez = true
+
+func aumentar_dificultad():
+	if int(tiempo_aumentar) in segAumentaNivel and unavez:
+		nivel+=1
+		Global.aumentarDificultad.emit(nivel)
+		_mostrar_dificultad_aumentada()
+		unavez = false
+	elif int(tiempo_aumentar-5) in segAumentaNivel and not(unavez):
 		unavez = true
 
 func _mostrar_dificultad_aumentada():

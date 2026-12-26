@@ -8,6 +8,7 @@ signal derrota
 signal victoria
 signal reiniciar
 signal aumentarDificultad(nivelDificultad:int)
+var infinito:bool = false
 var automatico:bool = false
 var oneshot:bool=false
 var tiempo:int = 0
@@ -27,6 +28,7 @@ func _process_timer(time):
 		await get_tree().create_timer(time).timeout
 		print("-")
 		oneshot=false
+
 
 func _victoria():
 	if juego_terminado:

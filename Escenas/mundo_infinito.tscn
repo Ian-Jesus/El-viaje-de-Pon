@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bkaraam4me3nv"]
+
+[ext_resource type="Script" uid="uid://bmxi72tmo4tlf" path="res://Scripts/mundo_infinito.gd" id="1_1b43r"]
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="1_rf0jx"]
+[ext_resource type="Script" uid="uid://dj3a8ymncoyco" path="res://Scripts/UI/camera_2d_2.gd" id="2_bbn7i"]
+[ext_resource type="PackedScene" uid="uid://boxdg0ck3mt3x" path="res://Actores/invocador.tscn" id="3_1b43r"]
+[ext_resource type="PackedScene" uid="uid://bfr1qv2bbm1we" path="res://Actores/pon.tscn" id="4_vtrsb"]
+[ext_resource type="PackedScene" uid="uid://dh5jvlvmxv0ei" path="res://Escenas/area_inmune.tscn" id="5_sjdbr"]
+[ext_resource type="PackedScene" uid="uid://bjteyx1ut0pop" path="res://Actores/dr_medusa.tscn" id="6_5tan2"]
+[ext_resource type="PackedScene" uid="uid://cijiqea28tuva" path="res://Escenas/hud.tscn" id="7_8x1u4"]
+[ext_resource type="PackedScene" uid="uid://boplufmbjn320" path="res://Escenas/menu_pausa.tscn" id="8_3qoy6"]
+[ext_resource type="Texture2D" uid="uid://jfs340q37ggr" path="res://Sprites/prototipos/peligro.png" id="9_bbn7i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11083"]
+size = Vector2(100, 2000)
+
+[node name="nuevoMundo" type="Node2D" unique_id=1500646797]
+script = ExtResource("1_1b43r")
+
+[node name="fondo" parent="." unique_id=1375437110 instance=ExtResource("1_rf0jx")]
+scroll_offset = Vector2(74, 4)
+
+[node name="muros" type="Node2D" parent="." unique_id=1637871633]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="muros" unique_id=1240747721]
+position = Vector2(-50, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros/StaticBody2D" unique_id=2092796042]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_11083")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="muros" unique_id=1043645578]
+position = Vector2(818, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros/StaticBody2D2" unique_id=798855341]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_11083")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=257011538 groups=["camara"]]
+anchor_mode = 0
+script = ExtResource("2_bbn7i")
+
+[node name="invocador" parent="." unique_id=1772469373 instance=ExtResource("3_1b43r")]
+position = Vector2(391, -90)
+
+[node name="Pon" parent="." unique_id=1275403122 instance=ExtResource("4_vtrsb")]
+position = Vector2(391, 848)
+
+[node name="AreaInmune" parent="." unique_id=1190852971 instance=ExtResource("5_sjdbr")]
+position = Vector2(385, 0)
+
+[node name="DrMedusa" parent="." unique_id=372033936 instance=ExtResource("6_5tan2")]
+position = Vector2(162.99998, -161.00002)
+vida = -1
+
+[node name="HUD" parent="." unique_id=1808341901 node_paths=PackedStringArray("pon", "drMedusa") instance=ExtResource("7_8x1u4")]
+pon = NodePath("../Pon")
+drMedusa = NodePath("../DrMedusa")
+tiempoJuego = -1
+
+[node name="menuPausa" parent="." unique_id=220961745 groups=["pausa"] instance=ExtResource("8_3qoy6")]
+
+[node name="Peligro" type="Sprite2D" parent="." unique_id=270111647]
+position = Vector2(90, 969.00006)
+scale = Vector2(0.2, 0.192)
+texture = ExtResource("9_bbn7i")
+metadata/_edit_group_ = true

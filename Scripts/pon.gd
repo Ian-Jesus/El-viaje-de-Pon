@@ -6,6 +6,7 @@ var velocidad = 550
 var puede_disparar: bool = true
 var invulnerabilidad = false
 @export var vida = 5
+@export var velocidadDisparo = 0.65
 var oneshot:bool=false
 var oneshotd:bool=false
 # Nodos
@@ -54,7 +55,7 @@ func disparo():
 		b.iniciar($Marker2D.global_position)
 		get_tree().root.add_child(b)
 		puede_disparar = false
-		await get_tree().create_timer(0.20,false).timeout #.75
+		await get_tree().create_timer(velocidadDisparo,false).timeout #.75
 		puede_disparar = true
 		oneshot=false
 

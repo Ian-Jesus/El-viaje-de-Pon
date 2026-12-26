@@ -27,7 +27,7 @@ const ADVERTENCIA = preload("uid://dyd2pe77q3m21")
 const TENTACULO = preload("uid://c3yapkk2aa71y")
 const BOMBA = preload("uid://c8aqt8ixb7whn")
 const PARAGUAS = preload("uid://dp2xyr8csgs1")
-
+const PUNTOS = preload("uid://cnrkcno3irvgh")
 enum estadoM {
 	nexo,
 	ataque1,
@@ -59,6 +59,11 @@ func _physics_process(delta):
 		if collision.get_collider().has_method("hit"):
 			collision.get_collider().hit()
 
+func crear_puntos(_puntos:int):
+	var p = PUNTOS.instantiate()
+	p.iniciar(_puntos,position)
+	get_tree().root.add_child(p)
+
 func recibir_daño(_body):
 	if contar < vida:
 		dañoDrMedusa.emit(vida - contar)
@@ -72,6 +77,15 @@ func recibir_daño(_body):
 		if _body.has_method("destruir"):
 			_body.destruir()
 		morir()
+	elif vida == -1:
+		if not (estadoActual == estadoM.ataque3):
+			GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.DRMEDUSA_DAÑO)
+			sprite.play("dañado")
+		if _body.has_method("destruir"):
+			_body.destruir()
+		Global.enemigo_destruido.emit(20)
+		crear_puntos(20)
+
 
 func destruir():
 	if is_queued_for_deletion():
@@ -132,12 +146,12 @@ func aparecer():
 	sprite.play("quieto")
 	velocity = Vector2(0,0)
 	velocity = Vector2(0, 200)
-	await get_tree().create_timer(1.0,false).timeout
+	await get_tree().create_timer(2.0,false).timeout
 	areaDeteccion.set_collision_mask_value(1,true)
 	velocity = Vector2(0,0)
 func ocultar():
 	velocity = Vector2(0,-200)
-	await get_tree().create_timer(1.0,false).timeout
+	await get_tree().create_timer(2.0,false).timeout
 	velocity = Vector2(0,0)
 	velocity = Vector2(velocidadBase,0)
 
@@ -195,7 +209,7 @@ func emote():
 #region Otros
 
 func _on_disparar_t_timeout() -> void:
-	#estadoActual = estadoM.ataque1
+	#estadoActual = estadoM.ataque3
 	cambiar_actual()
 	await cambio_estado()
 	timerAtaque.wait_time = randf_range(minTiempo, maxTiempo)
@@ -205,13 +219,13 @@ func todo():
 	# func aparecer():
 	velocity = Vector2(0,0)
 	velocity = Vector2(0,200)
-	await get_tree().create_timer(1.0,false).timeout
+	await get_tree().create_timer(2.0,false).timeout
 	velocity = Vector2(0,0)
 	# func esperar():
 	await get_tree().create_timer(4.0,false).timeout
 	# func ocultarse():
 	velocity = Vector2(0,-200)
-	await get_tree().create_timer(1.0,false).timeout
+	await get_tree().create_timer(2.0,false).timeout
 	velocity = Vector2(0,0)
 	velocity = Vector2(velocidadBase,0)
 #endregion

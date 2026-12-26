@@ -6,7 +6,7 @@ var primeraVezE2:bool = true
 var nivel = 0
 
 func _ready() -> void:
-	Global.aumentarDificultad.connect(Callable(self,"aumentaVelocidad"),nivel)
+	Global.aumentarDificultad.connect(Callable(self,"_aumentaVelocidad"),nivel)
 	velocity = Vector2(200,0)
 
 func _physics_process(delta):
@@ -30,7 +30,7 @@ func invocarEnemigo2(_nivel):
 		await get_tree().create_timer(6.5,false).timeout
 		demorai.start()
 
-func aumentaVelocidad(_nivel):
+func _aumentaVelocidad(_nivel):
 	invocarEnemigo2(_nivel)
 	demorai.set_wait_time(funx(_nivel))
 #	print('nivel: ',_nivel, '	velocidad: ',funx(_nivel))
