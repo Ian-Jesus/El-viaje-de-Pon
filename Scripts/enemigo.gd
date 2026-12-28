@@ -13,7 +13,6 @@ func crear_puntos(_puntos:int):
 	get_tree().root.add_child(p)
 
 func destruir():
-	
 	queue_free()
 
 func iniciar(_position,_rotation):

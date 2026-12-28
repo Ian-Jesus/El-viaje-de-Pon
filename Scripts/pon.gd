@@ -78,9 +78,14 @@ func _pon_recibe_daño():
 		ponDaño.emit()
 		if vida <= 0:
 			Global.derrota.emit()
-		invulnerabilidad = true
-		await get_tree().create_timer(2.0).timeout
-		invulnerabilidad = false
+		invulnerable(2.0)
+
+
+func invulnerable(tiempo:float):
+	invulnerabilidad = true
+	await get_tree().create_timer(tiempo).timeout
+	invulnerabilidad = false
+	
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	_pon_recibe_daño()

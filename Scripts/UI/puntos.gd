@@ -1,8 +1,13 @@
 extends Control
 @onready var label: Label = $texto
 var texto = ""
-func iniciar(numero:int,pos):
-	texto = "+"+ str(numero)
+func iniciar(_texto,pos):
+	if typeof(_texto) == TYPE_INT:
+		texto = "+"+ str(_texto)
+	elif typeof(_texto) == TYPE_STRING:
+		texto = _texto
+	else:
+		print("Error con el tipo de texto para los puntos de: ",self)
 	position = pos
 
 func _ready() -> void:

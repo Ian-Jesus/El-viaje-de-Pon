@@ -1,6 +1,9 @@
 extends CharacterBody2D
-const enemigo = preload("uid://yyuxqkxovco7")
-const enemigo2 = preload("uid://cpox8dn7qf13c")
+const ENEMIGO = preload("uid://yyuxqkxovco7")
+const ENEMIGO2 = preload("uid://cpox8dn7qf13c")
+const BOX = preload("uid://b14rmlochgfrn")
+
+var num:int=0
 var primeraVezE2:bool = true
 @onready var demorai: Timer = $demoraInvocacion
 var nivel = 0
@@ -17,11 +20,11 @@ func _physics_process(delta):
 			collision.get_collider().hit()
 
 func invocarEnemigo1(_direccion_aleatoria):
-	var e = enemigo.instantiate()
+	var e = ENEMIGO.instantiate()
 	e.iniciar(position,_direccion_aleatoria)
 	get_tree().root.add_child(e)
 func invocarEnemigo2(_nivel):
-	var e2 = enemigo2.instantiate()
+	var e2 = ENEMIGO2.instantiate()
 	e2.iniciar(position)
 	get_tree().root.add_child(e2)
 	if primeraVezE2:
@@ -29,7 +32,10 @@ func invocarEnemigo2(_nivel):
 		demorai.stop()
 		await get_tree().create_timer(6.5,false).timeout
 		demorai.start()
-
+func invocadorBox(_direccion_aleatoria):
+	var b = BOX.instantiate()
+	b.iniciar(position,_direccion_aleatoria)
+	get_tree().root.add_child(b)
 func _aumentaVelocidad(_nivel):
 	invocarEnemigo2(_nivel)
 	demorai.set_wait_time(funx(_nivel))
@@ -50,8 +56,12 @@ func funx(x:int):
 
 
 func _on_demora_invocacion_timeout() -> void:
+	num+=1
 	var direccion_aleatoria = randf_range((PI/2)+0.5,(PI*3/2)-0.5)
 	invocarEnemigo1(direccion_aleatoria)
+	if num % 2 == 0:
+		direccion_aleatoria = randf_range((PI/2)+0.5,(PI*3/2)-0.5)
+		invocadorBox(direccion_aleatoria)
 	demorai.start()
 
 
