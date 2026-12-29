@@ -5,7 +5,7 @@ const BOX = preload("uid://b14rmlochgfrn")
 
 var num:int=0
 var primeraVezE2:bool = true
-@onready var demorai: Timer = $demoraInvocacion
+@onready var demoraInvocacion: Timer = $demoraInvocacion
 var nivel = 0
 
 func _ready() -> void:
@@ -23,22 +23,23 @@ func invocarEnemigo1(_direccion_aleatoria):
 	var e = ENEMIGO.instantiate()
 	e.iniciar(position,_direccion_aleatoria)
 	get_tree().root.add_child(e)
+
 func invocarEnemigo2(_nivel):
 	var e2 = ENEMIGO2.instantiate()
 	e2.iniciar(position)
 	get_tree().root.add_child(e2)
 	if primeraVezE2:
 		primeraVezE2 = false
-		demorai.stop()
+		demoraInvocacion.stop()
 		await get_tree().create_timer(6.5,false).timeout
-		demorai.start()
+		demoraInvocacion.start()
 func invocadorBox(_direccion_aleatoria):
 	var b = BOX.instantiate()
 	b.iniciar(position,_direccion_aleatoria)
 	get_tree().root.add_child(b)
 func _aumentaVelocidad(_nivel):
 	invocarEnemigo2(_nivel)
-	demorai.set_wait_time(funx(_nivel))
+	demoraInvocacion.set_wait_time(funx(_nivel))
 #	print('nivel: ',_nivel, '	velocidad: ',funx(_nivel))
 # Niveles de dificultad
 # Nivel 0 = 3 seg
@@ -62,8 +63,8 @@ func _on_demora_invocacion_timeout() -> void:
 	if num % 2 == 0:
 		direccion_aleatoria = randf_range((PI/2)+0.5,(PI*3/2)-0.5)
 		invocadorBox(direccion_aleatoria)
-	demorai.start()
+	demoraInvocacion.start()
 
 
 func _on_inv_timeout() -> void:
-	demorai.start()
+	demoraInvocacion.start()
