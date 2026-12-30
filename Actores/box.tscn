@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b14rmlochgfrn"]
+
+[ext_resource type="Script" uid="uid://wsx2qiha4iho" path="res://Scripts/box.gd" id="1_1auh0"]
+[ext_resource type="Texture2D" uid="uid://bfj2xqpmhoknj" path="res://Sprites/prototipos/power-ups/boxBarrera.png" id="1_dukiy"]
+[ext_resource type="Texture2D" uid="uid://vdtow4erq117" path="res://Sprites/prototipos/power-ups/box.png" id="2_1auh0"]
+[ext_resource type="Texture2D" uid="uid://c0svf46m8t4um" path="res://Sprites/prototipos/power-ups/boxMultidisparo.png" id="3_wvyjh"]
+[ext_resource type="Texture2D" uid="uid://ov270i80yqox" path="res://Sprites/prototipos/power-ups/boxRapido.png" id="4_6w648"]
+[ext_resource type="Texture2D" uid="uid://bqjogkipjakg5" path="res://Sprites/prototipos/power-ups/boxVida.png" id="5_7xs65"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wekin"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dukiy")
+}],
+"loop": 1,
+"name": &"barrera",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1auh0")
+}],
+"loop": 1,
+"name": &"caja",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wvyjh")
+}],
+"loop": 1,
+"name": &"multidisparo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6w648")
+}],
+"loop": 1,
+"name": &"rapido",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_7xs65")
+}],
+"loop": 1,
+"name": &"vida",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dukiy"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1auh0"]
+radius = 100.0
+
+[node name="Box" type="CharacterBody2D" unique_id=183265507]
+scale = Vector2(0.7, 0.7)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_1auh0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=479253079]
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_wekin")
+animation = &"caja"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=18103878]
+shape = SubResource("CircleShape2D_dukiy")
+
+[node name="AreaDeteccion" type="Area2D" parent="." unique_id=125138186]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccion" unique_id=1810757642]
+shape = SubResource("CircleShape2D_1auh0")
