@@ -59,8 +59,6 @@ func disparo():
 		puede_disparar = true
 		oneshot=false
 
-
-
 func _pon_recibe_daño():
 	if not invulnerabilidad:
 		if not vida <= 1:
@@ -88,8 +86,14 @@ func invulnerable(tiempo:float):
 	
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	_pon_recibe_daño()
-	if body.is_in_group("enemigo2"):
-		return
-	if body.has_method("destruir"):
-		body.destruir()
+	if body == get_tree().get_first_node_in_group("mejora"):
+		print(" si funciona mejora")
+	else:
+		print(body == get_tree().get_first_node_in_group("mejora"))
+		print("body: ",body)
+		print("first_node_mejora: ",get_tree().get_first_node_in_group("mejora"))
+		_pon_recibe_daño()
+		if body.is_in_group("enemigo2"):
+			return
+		if body.has_method("destruir"):
+			body.destruir()

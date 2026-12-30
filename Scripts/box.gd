@@ -69,4 +69,4 @@ func _on_area_deteccion_body_entered(body: Node2D) -> void:
 		dar_mejora()
 		crear_puntos("")
 		GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.COIN)
-	destruir()
+	
