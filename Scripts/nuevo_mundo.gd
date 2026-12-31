@@ -5,7 +5,7 @@ const BOMBA = preload("uid://c8aqt8ixb7whn")
 var nivel
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.aumentarDificultad.connect(Callable(self,"_aumentaVelocidad"),nivel)
+	Global.aumentarDificultad.connect(_aumentaVelocidad)
 	Global.derrota.connect(terminar_musica)
 	Global.victoria.connect(terminar_musica)
 	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)

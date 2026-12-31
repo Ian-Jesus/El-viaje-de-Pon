@@ -14,7 +14,6 @@ var sound_effect_dict: Dictionary = {} ## Loads all registered SoundEffects on r
 
 func _ready() -> void:
 	for sound_effect: SoundEffect in sound_effects:
-		
 		sound_effect_dict[sound_effect.type] = sound_effect
 
 func debugg():
@@ -63,6 +62,7 @@ func create_2d_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 func destroy_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 	for child in self.get_children():
 		if child.stream == sound_effect_dict[type].sound_effect:
+			sound_effect_dict[type].change_audio_count(-1)
 			child.queue_free()
 	
 ## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect to be queued.

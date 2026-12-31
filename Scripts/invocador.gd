@@ -11,6 +11,8 @@ var nivel = 0
 func _ready() -> void:
 	Global.aumentarDificultad.connect(Callable(self,"_aumentaVelocidad"),nivel)
 	velocity = Vector2(200,0)
+	var direccion_aleatoria = randf_range((PI/2)+0.5,(PI*3/2)-0.5)
+	invocadorBox(direccion_aleatoria)
 
 func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)

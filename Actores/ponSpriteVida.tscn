@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://hlk4dd7t3xpi"]
+
+[ext_resource type="Texture2D" uid="uid://d2f17xcigwj1b" path="res://Sprites_Finales/ponypin-multiple-sticker.png" id="1_esl0s"]
+
+[node name="vidasPon" type="Control" unique_id=702092810]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 73.0
+offset_bottom = 81.0
+
+[node name="vidasPon" type="Sprite2D" parent="." unique_id=539666727]
+position = Vector2(37, 40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_esl0s")
+region_enabled = true
+region_rect = Rect2(1516.3875, 10.983841, 299.57764, 322.40234)

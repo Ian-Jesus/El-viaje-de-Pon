@@ -1,8 +1,10 @@
-extends CharacterBody2D
-var velocidad = 400
+class_name Mejora extends CharacterBody2D
+var velocidad = 200
 const PUNTOS = preload("uid://cnrkcno3irvgh")
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jugador = get_tree().get_first_node_in_group("jugador")
+var texto = ""
+var oneshot: bool = false
 var tipoActual:tipo = tipo.INICIAL
 enum tipo {
 	INICIAL,
@@ -13,6 +15,10 @@ enum tipo {
 }
 
 var puntos:int = 10
+func devolver_tipo()-> tipo:
+	return tipo
+func devolver_tipo_actual()-> tipo:
+	return tipoActual
 func _ready() -> void:
 	Global.derrota.connect(Callable(self,"destruir"))
 	Global.victoria.connect(Callable(self,"destruir"))
@@ -25,10 +31,18 @@ func crear_puntos(_texto):
 func elegir_tipo_mejora():
 	var num = randi_range(1,4)
 	match num:
-		1:tipoActual = tipo.BARRERA
-		2:tipoActual = tipo.MULTIDISPARO
-		3:tipoActual = tipo.RAPIDO
-		4:tipoActual = tipo.VIDA
+		1:
+			tipoActual = tipo.BARRERA
+			texto = "Barrera"
+		2:
+			tipoActual = tipo.MULTIDISPARO
+			texto = "Multidisparo"
+		3:
+			tipoActual = tipo.RAPIDO
+			texto = "Rapido"
+		4:
+			tipoActual = tipo.VIDA
+			texto = "Vida"
 
 func mostrar_mejora():
 	match (tipoActual):
@@ -36,13 +50,6 @@ func mostrar_mejora():
 		tipo.MULTIDISPARO: sprite.play("multidisparo")
 		tipo.RAPIDO: sprite.play("rapido")
 		tipo.VIDA: sprite.play("vida")
-
-func dar_mejora():
-	match(tipoActual):
-		tipo.BARRERA:jugador.invulnerable(5.0)
-		tipo.MULTIDISPARO:pass
-		tipo.RAPIDO:pass
-		tipo.VIDA:pass
 
 func destruir():
 	queue_free()
@@ -62,11 +69,18 @@ func _physics_process(delta):
 func _on_area_deteccion_body_entered(body: Node2D) -> void:
 	# Dudo un poco que sea de buena programacion destruir los dos objetos desde el script de uno... 
 	# Creo que ahora que llamamos a una funcion destruir esta bien, no?
-	if body.has_method("destruir"):
+	if body.has_method("destruir") and not oneshot:
+		velocidad=400
+		velocity = Vector2(0, -velocidad).rotated(rotation)
 		body.destruir()
 		elegir_tipo_mejora()
 		mostrar_mejora()
-		dar_mejora()
-		crear_puntos("")
+		crear_puntos(texto)
+		set_collision_mask_value(5,true)
+		set_collision_layer_value(2,true)
+		set_collision_mask_value(3,false)
 		GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.COIN)
-	
+		oneshot = true
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	destruir()

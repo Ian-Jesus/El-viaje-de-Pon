@@ -19,8 +19,9 @@ var segundos = 0
 
 
 func _ready() -> void:
-	derrota.connect(Callable(self,"_derrota"))
-	victoria.connect(Callable(self,"_victoria"))
+	derrota.connect(_derrota)
+	victoria.connect(_victoria)
+	reiniciar.connect(_reiniciar)
 
 func _process_timer(time):
 	if not oneshot:
@@ -29,7 +30,9 @@ func _process_timer(time):
 		print("-")
 		oneshot=false
 
-
+func _reiniciar():
+	GAudio.destroy_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
+	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
 func _victoria():
 	if juego_terminado:
 		return

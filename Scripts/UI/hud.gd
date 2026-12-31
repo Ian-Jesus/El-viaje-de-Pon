@@ -4,16 +4,15 @@ extends CanvasLayer
 # Para proximos SPRINTS lo corrijo? un like y lo arreglo
 # Temporizadores
 @onready var tiempoJ: Timer = $TiempoJuego
-@onready var inicioT: Timer = $InicioTimer
 @onready var peligroT: Timer = $PeligroT
+
 # Etiquetas
-@onready var mensaje: Label = $Mensaje
 @onready var puntuacion: Label = $Puntuacion
 @onready var tiempoE: Label = $Tiempo
-
 @onready var peligro: TextureRect = $peligro
-var tiempo: float = 0
+
 #Variables
+var tiempo: float = 0
 var segAumentaNivel = [20,60,100,120,150,180,210]
 const lapso = 20
 var nivel = 0
@@ -22,12 +21,7 @@ var puntos = 0
 var antPuntos = 0
 var mod = 0
 var mod5 = 0
-
-@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
-@export var pon:Node
-@export var drMedusa:Node
-@export var tiempoJuego:int
-@export var condicionVictoria = 100
+var separacion = 0
 var unavez:bool=true
 var detener:bool = false
 var oneshot_puntos: bool = false
@@ -35,14 +29,22 @@ var oneshot_sonido: bool = false
 var contarTiempo: bool = false
 var segundos=0
 var minutos=0
+
 # Otros
+@export var pon:Node
+@export var drMedusa:Node
+@export var tiempoJuego:int
+@export var condicionVictoria = 100
+@onready var contenedorVida: HBoxContainer = $HBoxContainer
 @onready var barraVida: TextureRect = $vidaPon
 @onready var barraVidaDrMedusa: TextureRect = $vidaDrMedusa
 @onready var tiempo_aumentar: float = 0
 # Preloads
+const VIDA_PON = preload("uid://hlk4dd7t3xpi")
 @export var bvp: Array[Resource] = []
 @export var bvdm: Array[Resource] = []
 func _ready() -> void:
+	_mostrar_vida_pon()
 	if tiempoJuego == -1:
 		Global.infinito = true
 		tiempoJ.stop()
@@ -50,12 +52,14 @@ func _ready() -> void:
 	Global.juego_terminado = false
 	Global.tiempo = 0
 	puntos = 0
+	separacion = 20
 	puntuacion.text = str(puntos)
-	_iniciarTimer()
+	if pon.has_signal("agregarVida"):
+		pon.agregarVida.connect(_mostrar_vida_pon)
 	if pon.has_signal("ponDaño"):
-		pon.ponDaño.connect(Callable(self,"_controlador_barra_de_vida_pon"))
+		pon.ponDaño.connect(_mostrar_vida_pon)
 	if drMedusa.has_signal("dañoDrMedusa"):
-		drMedusa.dañoDrMedusa.connect(Callable(self,"_controlador_barra_de_vida_dr_medusa"))
+		drMedusa.dañoDrMedusa.connect(_controlador_barra_de_vida_dr_medusa)
 	Global.enemigo_destruido.connect(_sumar_puntuacion)
 	Global.victoria.connect(_victoria)
 	Global.derrota.connect(_derrota)
@@ -76,28 +80,21 @@ func _mostrar_sumar_puntacion() -> void:
 		oneshot_puntos = true
 		puntos += 1
 		puntuacion.text = str(puntos)
+		GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
 		await get_tree().create_timer(0.02, false).timeout
 		oneshot_puntos = false
 
-func _sonido_incremental() -> void:
-	if ControladorPuntuacion.puntuacion > puntos and not oneshot_sonido:
-		oneshot_sonido = true
-		audio.play()
-		await get_tree().create_timer(0.23, false).timeout
-		oneshot_sonido = false
-
 func _process(_delta: float) -> void:
-	controladorTiempo(_delta)
+	_controladorTiempo(_delta)
 	_mostrar_sumar_puntacion()
-	_sonido_incremental()
 
-func controladorTiempo(_delta):
+func _controladorTiempo(_delta):
 	if not(detener):
 		if Global.infinito:
 			_cronometro(_delta)
 		else:
 			_temporizador()
-		aumentar_dificultad_lapso()
+		_aumentar_dificultad_lapso()
 func _detener():
 	detener = true
 	tiempoJ.stop()
@@ -124,7 +121,7 @@ func _mostrar_tiempo(minutos,segundos):
 	Global.minutos = minutos
 	Global.segundos = segundos
 
-func aumentar_dificultad_lapso():
+func _aumentar_dificultad_lapso():
 	if int(tiempo_aumentar) == 0:
 		mod = 1
 	else:
@@ -139,14 +136,14 @@ func aumentar_dificultad_lapso():
 	elif mod5 == 0 and not(unavez):
 		unavez = true
 
-func aumentar_dificultad():
-	if int(tiempo_aumentar) in segAumentaNivel and unavez:
-		nivel+=1
-		Global.aumentarDificultad.emit(nivel)
-		_mostrar_dificultad_aumentada()
-		unavez = false
-	elif int(tiempo_aumentar-5) in segAumentaNivel and not(unavez):
-		unavez = true
+#func aumentar_dificultad():
+#	if int(tiempo_aumentar) in segAumentaNivel and unavez:
+#		nivel+=1
+#		Global.aumentarDificultad.emit(nivel)
+#		_mostrar_dificultad_aumentada()
+#		unavez = false
+#	elif int(tiempo_aumentar-5) in segAumentaNivel and not(unavez):
+#		unavez = true
 
 func _mostrar_dificultad_aumentada():
 	peligro.visible = true
@@ -158,37 +155,49 @@ func _mostrar_dificultad_aumentada():
 	peligroT.start()
 # esta condicion de derrota es por tiempo
 
+# duplicare un solo sprite (con una carita) para poder ver que tienes mas vidas o menos
+#func _agregar_vida_pon():
+#	var v = VIDA_PON.instantiate()
+#	contenedorVida.add_child(v)
+#
+#func _restar_vida_pon():
+#	if contenedorVida.get_children():
+#		contenedorVida.get_child(0).queue_free()
 
-func _iniciarTimer():
-	cont+=1
-	mensaje.text = ""
-	inicioT.start()
-
-func _on_inicio_timer_timeout() -> void:
-	cont+=1
-	match cont:
-		1:
-			mensaje.text = "Este texto se coló por un agujero de gusano"
-			inicioT.start()
-		2:
-			#mensaje.text = "Pon Preparado!"
-			inicioT.start()
-		3:
-			#mensaje.text = "Salva al Mundo!"
-			inicioT.start()
-		5:
-			mensaje.text = ""
-		6:
-			$InicioTimer.stop()
-
-func _controlador_barra_de_vida_pon():
-	if pon.has_method("fVida"):
-		var vida = pon.fVida()
-		match vida:
-			1:barraVida.texture = bvp[0]
-			2:barraVida.texture = bvp[1]
-			3:barraVida.texture = bvp[2]
-			4:barraVida.texture = bvp[3]
+func _mostrar_vida_pon():
+	var vida = pon.devolverVida()
+	var cant_hijos = contenedorVida.get_child_count()
+	if vida != cant_hijos:
+		while vida > cant_hijos and not vida >= 10:
+			var v = VIDA_PON.instantiate()
+			contenedorVida.add_child(v)
+			cant_hijos = contenedorVida.get_child_count()
+		while vida < cant_hijos and not vida >= 10:
+			if contenedorVida.get_children():
+				var v = contenedorVida.get_child(0)
+				contenedorVida.remove_child(v)
+				v.queue_free()
+			cant_hijos = contenedorVida.get_child_count()
+		while vida > cant_hijos and vida >= 10:
+			var v = VIDA_PON.instantiate()
+			contenedorVida.add_child(v)
+			separacion -= 10
+			contenedorVida.add_theme_constant_override("separation", separacion)
+			cant_hijos = contenedorVida.get_child_count()
+		while vida < cant_hijos and vida >= 10 and separacion > -60:
+			if contenedorVida.get_children():
+				contenedorVida.get_child(0).queue_free()
+				separacion += 10
+				contenedorVida.add_theme_constant_override("separation", separacion)
+				cant_hijos = contenedorVida.get_child_count()
+	#func _restar_vida_pon():
+#	if pon.has_method("devolverVida"):
+#		var vida = pon.devolverVida()
+#		match vida:
+#			1:barraVida.texture = bvp[0]
+#			2:barraVida.texture = bvp[1]
+#			3:barraVida.texture = bvp[2]
+#			4:barraVida.texture = bvp[3]
 			
 func _controlador_barra_de_vida_dr_medusa(_vidaDrMedusa):
 	match _vidaDrMedusa:

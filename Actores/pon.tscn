@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://bfr1qv2bbm1we"]
 
 [ext_resource type="Script" uid="uid://g3ic7maln2co" path="res://Scripts/pon.gd" id="1_4aqyl"]
-[ext_resource type="Texture2D" uid="uid://cnb165qfdiie4" path="res://Sprites/PonVolando.0001.png" id="2_luh3v"]
 [ext_resource type="Texture2D" uid="uid://bjhvqfjwftg2t" path="res://Sprites_Finales/Pon/pon-vuelataca-2.png" id="4_hg4kq"]
 [ext_resource type="Texture2D" uid="uid://cnii7mj8t7jr3" path="res://Sprites_Finales/Pon/pon-vuelataca-3.png" id="5_cmcfa"]
 [ext_resource type="Texture2D" uid="uid://cifnmd2qner86" path="res://Sprites_Finales/Pon/pon-vuelataca.png" id="5_mwt67"]
 [ext_resource type="Texture2D" uid="uid://dgu7cwx6mun4d" path="res://Sprites_Finales/Pon/pon-vuelataca-1.png" id="6_hpspo"]
 [ext_resource type="Texture2D" uid="uid://c7mbcyu6sffwn" path="res://Sprites_Finales/Pon/pon-golpeado.png" id="7_hg4kq"]
+[ext_resource type="Texture2D" uid="uid://bfj2xqpmhoknj" path="res://Sprites/prototipos/power-ups/boxBarrera.png" id="7_mwt67"]
+[ext_resource type="Texture2D" uid="uid://vdtow4erq117" path="res://Sprites/prototipos/power-ups/box.png" id="8_60ys6"]
+[ext_resource type="Texture2D" uid="uid://c0svf46m8t4um" path="res://Sprites/prototipos/power-ups/boxMultidisparo.png" id="9_32ty4"]
+[ext_resource type="Texture2D" uid="uid://ov270i80yqox" path="res://Sprites/prototipos/power-ups/boxRapido.png" id="10_hcmha"]
+[ext_resource type="Texture2D" uid="uid://bqjogkipjakg5" path="res://Sprites/prototipos/power-ups/boxVida.png" id="11_46hle"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7asr5"]
 animations = [{
@@ -44,6 +48,49 @@ height = 98.0
 radius = 13.0
 height = 36.0
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_1h11x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_mwt67")
+}],
+"loop": 1,
+"name": &"barrera",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_60ys6")
+}],
+"loop": 1,
+"name": &"caja",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_32ty4")
+}],
+"loop": 1,
+"name": &"multidisparo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_hcmha")
+}],
+"loop": 1,
+"name": &"rapido",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_46hle")
+}],
+"loop": 1,
+"name": &"vida",
+"speed": 5.0
+}]
+
 [node name="Pon" type="CharacterBody2D" unique_id=1275403122 groups=["jugador"]]
 collision_mask = 4
 script = ExtResource("1_4aqyl")
@@ -64,13 +111,13 @@ shape = SubResource("CapsuleShape2D_4lm8w")
 [node name="AreaColision" type="CollisionShape2D" parent="." unique_id=950693881]
 shape = SubResource("CapsuleShape2D_11684")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1120059644]
-visible = false
-position = Vector2(-2, 15.000001)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("2_luh3v")
-
 [node name="Marker2D" type="Marker2D" parent="." unique_id=254452638]
 position = Vector2(0, -65)
+
+[node name="Mejoras" type="AnimatedSprite2D" parent="." unique_id=2019156134]
+modulate = Color(1, 1, 1, 0.39215687)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_1h11x")
+animation = &"caja"
 
 [connection signal="body_entered" from="AreaDaño" to="." method="_on_area_2d_body_entered"]

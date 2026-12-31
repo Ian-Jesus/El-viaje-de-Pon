@@ -39,6 +39,46 @@ collision_mask = 0
 position = Vector2(0, 500)
 shape = SubResource("RectangleShape2D_obaep")
 
+[node name="muros2" type="Node2D" parent="." unique_id=2069962164]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="muros2" unique_id=1171089233]
+position = Vector2(-50, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D" unique_id=203907011]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_obaep")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="muros2" unique_id=722382134]
+position = Vector2(-50, 0)
+rotation = 1.5707964
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D3" unique_id=1322128704]
+position = Vector2(-50.00003, -430)
+shape = SubResource("RectangleShape2D_obaep")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="muros2" unique_id=749464700]
+position = Vector2(-50, 0)
+rotation = 1.5707964
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D4" unique_id=452169986]
+position = Vector2(1074, -414)
+shape = SubResource("RectangleShape2D_obaep")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="muros2" unique_id=86996514]
+position = Vector2(818, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D2" unique_id=2052051519]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_obaep")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1564213992 groups=["camara"]]
 anchor_mode = 0
 script = ExtResource("9_ijkox")

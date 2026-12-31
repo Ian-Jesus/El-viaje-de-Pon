@@ -51,14 +51,14 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dukiy"]
-radius = 60.0
+radius = 40.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1auh0"]
 radius = 100.0
 
 [node name="Box" type="CharacterBody2D" unique_id=183265507 groups=["mejora"]]
 scale = Vector2(0.7, 0.7)
-collision_layer = 2
+collision_layer = 0
 collision_mask = 4
 script = ExtResource("1_1auh0")
 
@@ -76,4 +76,7 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccion" unique_id=1810757642]
 shape = SubResource("CircleShape2D_1auh0")
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=173506419]
+
 [connection signal="body_entered" from="AreaDeteccion" to="." method="_on_area_deteccion_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

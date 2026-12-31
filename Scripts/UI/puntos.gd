@@ -18,6 +18,8 @@ func iniciarAnimacion(_pos):
 	var tween = create_tween()
 	#tween.tween_property(label,"position",_pos+Vector2(0,20),1.2)
 	tween.tween_property(label,"modulate:a",0,1.5)
+	await get_tree().create_timer(2).timeout
+	destruir()
 
 func destruir():
 	queue_free()

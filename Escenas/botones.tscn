@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bu5ou17slr2yh" path="res://Sprites/prototipos/Huds/bIzq.png" id="3_gmrlo"]
 [ext_resource type="Texture2D" uid="uid://c3nbhdxk1tqc6" path="res://Sprites/prototipos/ataque.png" id="3_lyhsx"]
 [ext_resource type="Texture2D" uid="uid://j1lefo80530g" path="res://Sprites/prototipos/Huds/bDer.png" id="4_lyhsx"]
-[ext_resource type="Texture2D" uid="uid://cnb165qfdiie4" path="res://Sprites/PonVolando.0001.png" id="4_w4b43"]
+[ext_resource type="Texture2D" uid="uid://cnii7mj8t7jr3" path="res://Sprites_Finales/Pon/pon-vuelataca-3.png" id="4_w4b43"]
 
 [node name="botones" type="CanvasLayer" unique_id=497527004]
 process_mode = 1

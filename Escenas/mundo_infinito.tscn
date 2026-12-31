@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://boplufmbjn320" path="res://Escenas/menu_pausa.tscn" id="8_3qoy6"]
 [ext_resource type="Texture2D" uid="uid://jfs340q37ggr" path="res://Sprites/prototipos/peligro.png" id="9_bbn7i"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1b43r"]
+size = Vector2(100, 2000)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11083"]
 size = Vector2(100, 2000)
 
@@ -19,6 +22,46 @@ script = ExtResource("1_1b43r")
 
 [node name="fondo" parent="." unique_id=1375437110 instance=ExtResource("1_rf0jx")]
 scroll_offset = Vector2(74, 4)
+
+[node name="muros2" type="Node2D" parent="." unique_id=1535592151]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="muros2" unique_id=647834105]
+position = Vector2(-50, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D" unique_id=1501353067]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_1b43r")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="muros2" unique_id=2025324106]
+position = Vector2(-50, 0)
+rotation = 1.5707964
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D3" unique_id=967198579]
+position = Vector2(-50.00003, -430)
+shape = SubResource("RectangleShape2D_1b43r")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="muros2" unique_id=755838643]
+position = Vector2(-50, 0)
+rotation = 1.5707964
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D4" unique_id=627704411]
+position = Vector2(1074, -414)
+shape = SubResource("RectangleShape2D_1b43r")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="muros2" unique_id=349442306]
+position = Vector2(818, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="muros2/StaticBody2D2" unique_id=707783554]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_1b43r")
 
 [node name="muros" type="Node2D" parent="." unique_id=1637871633]
 
@@ -65,7 +108,6 @@ tiempoJuego = -1
 [node name="menuPausa" parent="." unique_id=220961745 groups=["pausa"] instance=ExtResource("8_3qoy6")]
 
 [node name="Peligro" type="Sprite2D" parent="." unique_id=270111647]
-position = Vector2(90, 969.00006)
+position = Vector2(50, 913)
 scale = Vector2(0.2, 0.192)
 texture = ExtResource("9_bbn7i")
-metadata/_edit_group_ = true

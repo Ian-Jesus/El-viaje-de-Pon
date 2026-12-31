@@ -17,6 +17,8 @@
 [ext_resource type="AudioStream" uid="uid://tebdcvlf38sr" path="res://Sonidos/DRMEDUSA_PARAGUAS.wav" id="16_1oqwm"]
 [ext_resource type="AudioStream" uid="uid://rg41hgk8pjbm" path="res://Sonidos/MUSICA_DE_FONDO.wav" id="16_kotqm"]
 [ext_resource type="AudioStream" uid="uid://cm7lffl48m0uq" path="res://Sonidos/DRMEDUSA_DAÑO.wav" id="17_q50yo"]
+[ext_resource type="AudioStream" uid="uid://cdndse8fhph6x" path="res://Sonidos/powerUp.wav" id="18_1oqwm"]
+[ext_resource type="AudioStream" uid="uid://c1j4uwo0ed6qs" path="res://Sonidos/powerUpFinal.wav" id="19_q50yo"]
 
 [sub_resource type="Resource" id="Resource_4vir5"]
 script = ExtResource("2_88f8n")
@@ -110,6 +112,7 @@ metadata/_custom_type_script = "uid://bjyv5n68ugsml"
 
 [sub_resource type="Resource" id="Resource_h6f7f"]
 script = ExtResource("2_88f8n")
+limit = 1
 type = 13
 sound_effect = ExtResource("16_kotqm")
 volumen = -7.0
@@ -122,7 +125,20 @@ sound_effect = ExtResource("14_431ki")
 volumen = -3.0
 metadata/_custom_type_script = "uid://bjyv5n68ugsml"
 
+[sub_resource type="Resource" id="Resource_ijkox"]
+script = ExtResource("2_88f8n")
+limit = 1
+type = 15
+sound_effect = ExtResource("18_1oqwm")
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
+[sub_resource type="Resource" id="Resource_3t6ww"]
+script = ExtResource("2_88f8n")
+type = 16
+sound_effect = ExtResource("19_q50yo")
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
 [node name="AudioManager" type="Node2D" unique_id=1958144412]
 process_mode = 3
 script = ExtResource("1_4vir5")
-sound_effects = Array[ExtResource("2_88f8n")]([SubResource("Resource_4vir5"), SubResource("Resource_88f8n"), SubResource("Resource_a6102"), SubResource("Resource_3qq0w"), SubResource("Resource_tcaqk"), SubResource("Resource_fswfj"), SubResource("Resource_bduxh"), SubResource("Resource_c5jke"), SubResource("Resource_x63eu"), SubResource("Resource_2obtn"), SubResource("Resource_7h2p7"), SubResource("Resource_r2iia"), SubResource("Resource_464kb"), SubResource("Resource_h6f7f"), SubResource("Resource_2sx7c")])
+sound_effects = Array[ExtResource("2_88f8n")]([SubResource("Resource_4vir5"), SubResource("Resource_88f8n"), SubResource("Resource_a6102"), SubResource("Resource_3qq0w"), SubResource("Resource_tcaqk"), SubResource("Resource_fswfj"), SubResource("Resource_bduxh"), SubResource("Resource_c5jke"), SubResource("Resource_x63eu"), SubResource("Resource_2obtn"), SubResource("Resource_7h2p7"), SubResource("Resource_r2iia"), SubResource("Resource_464kb"), SubResource("Resource_h6f7f"), SubResource("Resource_2sx7c"), SubResource("Resource_ijkox"), SubResource("Resource_3t6ww")])
