@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://cm7lffl48m0uq" path="res://Sonidos/DRMEDUSA_DAÑO.wav" id="17_q50yo"]
 [ext_resource type="AudioStream" uid="uid://cdndse8fhph6x" path="res://Sonidos/powerUp.wav" id="18_1oqwm"]
 [ext_resource type="AudioStream" uid="uid://c1j4uwo0ed6qs" path="res://Sonidos/powerUpFinal.wav" id="19_q50yo"]
+[ext_resource type="AudioStream" uid="uid://k1gqynv624vs" path="res://Sonidos/ACHIEVEMENT.wav" id="20_3t6ww"]
 
 [sub_resource type="Resource" id="Resource_4vir5"]
 script = ExtResource("2_88f8n")
@@ -138,7 +139,14 @@ type = 16
 sound_effect = ExtResource("19_q50yo")
 metadata/_custom_type_script = "uid://bjyv5n68ugsml"
 
+[sub_resource type="Resource" id="Resource_anim8"]
+script = ExtResource("2_88f8n")
+limit = 6
+type = 17
+sound_effect = ExtResource("20_3t6ww")
+metadata/_custom_type_script = "uid://bjyv5n68ugsml"
+
 [node name="AudioManager" type="Node2D" unique_id=1958144412]
 process_mode = 3
 script = ExtResource("1_4vir5")
-sound_effects = Array[ExtResource("2_88f8n")]([SubResource("Resource_4vir5"), SubResource("Resource_88f8n"), SubResource("Resource_a6102"), SubResource("Resource_3qq0w"), SubResource("Resource_tcaqk"), SubResource("Resource_fswfj"), SubResource("Resource_bduxh"), SubResource("Resource_c5jke"), SubResource("Resource_x63eu"), SubResource("Resource_2obtn"), SubResource("Resource_7h2p7"), SubResource("Resource_r2iia"), SubResource("Resource_464kb"), SubResource("Resource_h6f7f"), SubResource("Resource_2sx7c"), SubResource("Resource_ijkox"), SubResource("Resource_3t6ww")])
+sound_effects = Array[ExtResource("2_88f8n")]([SubResource("Resource_4vir5"), SubResource("Resource_88f8n"), SubResource("Resource_a6102"), SubResource("Resource_3qq0w"), SubResource("Resource_tcaqk"), SubResource("Resource_fswfj"), SubResource("Resource_bduxh"), SubResource("Resource_c5jke"), SubResource("Resource_x63eu"), SubResource("Resource_2obtn"), SubResource("Resource_7h2p7"), SubResource("Resource_r2iia"), SubResource("Resource_464kb"), SubResource("Resource_h6f7f"), SubResource("Resource_2sx7c"), SubResource("Resource_ijkox"), SubResource("Resource_3t6ww"), SubResource("Resource_anim8")])

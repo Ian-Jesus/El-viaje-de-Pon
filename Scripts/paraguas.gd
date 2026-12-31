@@ -1,7 +1,8 @@
 extends Area2D
 const bala2 = preload("uid://pt5bc7kdwwm7")
 @onready var marker_2d: Marker2D = $Marker2D
-
+func _ready() -> void:
+	Global.doom.connect(destruir)
 func iniciar():
 	position = Vector2(20,100)  # offset relativo a DrMedusa, ajustalo a tu gusto
 

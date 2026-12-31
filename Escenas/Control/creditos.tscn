@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b15cbht3i0m87"]
 
-[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="1_2qxk8"]
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/Nodo2D/fondo.tscn" id="1_2qxk8"]
 [ext_resource type="Script" uid="uid://br5w7gbjdbn55" path="res://Scripts/UI/creditos.gd" id="1_ibhlq"]
 
 [node name="Creditos" type="Control" unique_id=322661027]

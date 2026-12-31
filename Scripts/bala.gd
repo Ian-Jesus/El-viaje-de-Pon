@@ -1,9 +1,9 @@
 extends CharacterBody2D
 var velocidad = 750
+func _ready() -> void:
+	Global.doom.connect(Callable(self,"destruir"))
 
 func iniciar(_position):
-	Global.derrota.connect(Callable(self, "destruir"))
-	Global.victoria.connect(Callable(self, "destruir"))
 	position = _position
 	velocity = Vector2(0, -velocidad)
 

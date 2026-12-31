@@ -3,11 +3,10 @@ extends CharacterBody2D
 @onready var aSprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var alcance: CollisionShape2D = $CollisionShape2D
 
-
 const PUNTOS = preload("uid://cnrkcno3irvgh")
 var puntos = 30
 # Alcance total = 120
-enum estado { CAYENDO, APUNTO, EXPLOTA}
+enum estado { CAYENDO, APUNTO, EXPLOTA }
 var estado_actual:estado = estado.CAYENDO
 var velocidad:float = 300.0
 var explota = false
@@ -15,6 +14,10 @@ var oneshot = false
 # Constantes
 const Y_CAMBIO_BOMBA:float = 580.0
 const Y_PON:float = 700.0
+
+func _ready() -> void:
+	Global.doom.connect(Callable(self,"destruir"))
+	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.BOMBA_CAYENDO)
 
 func iniciar(pos):
 	position = pos
@@ -26,11 +29,6 @@ func crear_puntos(_puntos:int):
 
 func destruir():
 	queue_free()
-
-
-func _ready() -> void:
-	Global.derrota.connect(Callable(self,"destruir"))
-	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.BOMBA_CAYENDO)
 
 func _physics_process(_delta):
 	match estado_actual:

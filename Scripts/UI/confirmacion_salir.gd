@@ -2,7 +2,7 @@ extends Popup
 
 func _on_si_pressed() -> void:
 	var parent = get_parent()
-
+	Global.doom.emit()
 	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.BOTON)
 	if parent.has_method("pausarSeguir"):
 		parent.pausarSeguir()

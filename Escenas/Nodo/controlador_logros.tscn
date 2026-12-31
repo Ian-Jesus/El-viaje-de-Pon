@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6kukt7qq4ymd"]
+
+[ext_resource type="Script" uid="uid://chddd3aldefvd" path="res://Scripts/Controladores/controlador_logros.gd" id="1_peu3b"]
+
+[node name="ControladorLogros" type="Node" unique_id=446726513]
+script = ExtResource("1_peu3b")

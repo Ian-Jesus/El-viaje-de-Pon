@@ -1,13 +1,12 @@
 extends CharacterBody2D
 # Por algun motivo no vuelve a Nexo, la idea es que se quede ahí hasta el siguiente timeout
 # Orden: Nexo -> (se activa timeout) -> Llama a la accion -> Nexo -> (se activa timeout) -> Llama a la accion -> ...
-
-
 # Idea: puedo hacer ataques predeterminados y de ahi que vaya eligiendo que ataque usar
 # Ataque 1) golpe con tentaculo: Dr medusa se muestra por un segundo o dos y luego ataca en esa misma direccion (podria ser fuego tambien del cohete).
 # Ataque 2) lluvia de bombas: tira 3 o 4 bombas al mismo tiempo, caen todas a la par dejando un espacio en medio para pasar, se muestra en el medio y rie malevolamente antes de atacar.
 # Ataque 3) paraguas escudo: aparece y usa un paraguas para reflejar el ataque de pon, lo transforma en dos ataques.
 # Dr Medusa sera implementado como maquina de estados
+
 #region Variables
 
 var minTiempo = 7.0
@@ -44,13 +43,9 @@ var estadoActual: estadoM = estadoM.nexo
 
 func _ready() -> void:
 	sprite.play("quieto")
-	Global.derrota.connect(Callable(self,"destruir"))
+	Global.doom.connect(Callable(self,"destruir"))
 	# inicia el timer para los ataques y mueve a Dr Medusa
 	_iniciar()
-func _iniciar():
-	velocity = Vector2(velocidadBase,0)
-	timerAtaque.wait_time = primeraVez
-	timerAtaque.start()
 
 func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
@@ -58,6 +53,11 @@ func _physics_process(delta):
 		velocity = velocity.bounce(collision.get_normal())
 		if collision.get_collider().has_method("hit"):
 			collision.get_collider().hit()
+
+func _iniciar():
+	velocity = Vector2(velocidadBase,0)
+	timerAtaque.wait_time = primeraVez
+	timerAtaque.start()
 
 func crear_puntos(_puntos:int):
 	var p = PUNTOS.instantiate()
@@ -86,7 +86,6 @@ func recibir_daño(_body):
 		Global.enemigo_destruido.emit(20)
 		crear_puntos(20)
 
-
 func destruir():
 	if is_queued_for_deletion():
 		return
@@ -98,12 +97,6 @@ func morir():
 	Global.enemigo_destruido.emit(300)
 	Global.victoria.emit()
 	queue_free()
-
-func volver_nexo():
-	estadoActual = estadoM.nexo
-
-func mostrar_estado_actual(ubicacion:String):
-	print("ubicacion: ", ubicacion, ", estado Actual: ", estadoActual)
 #endregion
 
 #region Estados
@@ -123,6 +116,12 @@ func cambiar_actual(): # Elije un estado de forma semialeatoria
 		estadoActual = estadoM.ataque3
 	elif prob > 95 and prob <= 99:
 		estadoActual = estadoM.emote
+
+func volver_nexo():
+	estadoActual = estadoM.nexo
+
+func mostrar_estado_actual(ubicacion:String):
+	print("ubicacion: ", ubicacion, ", estado Actual: ", estadoActual)
 
 func cambio_estado() -> void: # Ejecuta las acciones de los distintos estados
 	if estadoActual == estadoM.ataque1:
@@ -228,8 +227,7 @@ func todo():
 	await get_tree().create_timer(2.0,false).timeout
 	velocity = Vector2(0,0)
 	velocity = Vector2(velocidadBase,0)
-#endregion
-
 
 func _on_area_deteccion_body_entered(body: Node2D) -> void:
 	recibir_daño(body)
+#endregion

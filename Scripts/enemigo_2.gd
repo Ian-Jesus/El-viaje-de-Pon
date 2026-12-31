@@ -13,8 +13,18 @@ var vidaEnemiga = 5
 
 func _ready() -> void:
 	sprite.play("invensible")
-	Global.derrota.connect(Callable(self, "destruir"))
-	Global.victoria.connect(Callable(self, "destruir"))
+	Global.doom.connect(Callable(self, "destruir"))
+
+func _physics_process(delta):
+	var collision = move_and_collide(velocity * delta)
+	if collision:
+		velocity = velocity.bounce(collision.get_normal())
+		if collision.get_collider().has_method("hit"):
+			collision.get_collider().hit()
+
+func iniciar(_position):
+	position = _position
+	velocity = Vector2(0,100)
 
 func cambio_de_patron():
 	sprite.play("quieto")
@@ -30,16 +40,6 @@ func disparo():
 	b2.iniciar($Marker2D.global_position,PI)
 	get_tree().root.add_child(b2)
 	sprite.play("quieto")
-func iniciar(_position):
-	position = _position
-	velocity = Vector2(0,100)
-
-func _physics_process(delta):
-	var collision = move_and_collide(velocity * delta)
-	if collision:
-		velocity = velocity.bounce(collision.get_normal())
-		if collision.get_collider().has_method("hit"):
-			collision.get_collider().hit()
 
 func _on_disparar_t_timeout() -> void:
 	disparo()
@@ -49,12 +49,9 @@ func crear_puntos(_puntos:int):
 	var p = PUNTOS.instantiate()
 	p.iniciar(_puntos,position)
 	get_tree().root.add_child(p)
-	
-func destruir():
-	GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.GHAST_ROJO_MUERTE)
-	await crear_puntos(puntos)
-	queue_free()
 
+func destruir():
+	queue_free()
 
 func _on_area_deteccion_body_entered(body: Node2D) -> void:
 	if contar < vidaEnemiga:
@@ -67,6 +64,8 @@ func _on_area_deteccion_body_entered(body: Node2D) -> void:
 		if body.has_method("destruir"):
 			body.destruir()
 		Global.enemigo_destruido.emit(puntos)
+		GAudio.create_2d_audio_at_location(position,SoundEffect.SOUND_EFFECT_TYPE.GHAST_ROJO_MUERTE)
+		await crear_puntos(puntos)
 		destruir()
 
 func _on_area_deteccion_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:

@@ -8,6 +8,7 @@ signal derrota
 signal victoria
 signal reiniciar
 signal aumentarDificultad(nivelDificultad:int)
+signal doom
 var infinito:bool = false
 var automatico:bool = false
 var oneshot:bool=false
@@ -31,6 +32,7 @@ func _process_timer(time):
 		oneshot=false
 
 func _reiniciar():
+	doom.emit()
 	GAudio.destroy_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
 	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.MUSICA_FONDO)
 func _victoria():
@@ -38,12 +40,14 @@ func _victoria():
 		return
 	juego_terminado = true
 #	get_tree().change_scene_to_file("uid://ckoiffb6wcmpj")
+	doom.emit()
 	call_deferred("_cambiar_escena_v")
 
 func _derrota():
 	if juego_terminado:
 		return
 	juego_terminado = true
+	doom.emit()
 	call_deferred("_cambiar_escena_d")
 
 func _cambiar_escena_v():

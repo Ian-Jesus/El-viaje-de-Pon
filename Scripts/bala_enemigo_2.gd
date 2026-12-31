@@ -1,10 +1,10 @@
 extends CharacterBody2D
 var velocidad = 350
 @onready var sprite: Sprite2D = $Sprite2D
+func _ready() -> void:
+	Global.doom.connect(Callable(self, "destruir"))
 
 func iniciar(_position,_rotation):
-	Global.derrota.connect(Callable(self, "destruir"))
-	Global.victoria.connect(Callable(self, "destruir"))
 	position = _position
 	rotation = _rotation
 	velocity = Vector2(0, -velocidad).rotated(rotation)

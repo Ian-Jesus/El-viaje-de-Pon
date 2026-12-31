@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bkaraam4me3nv"]
 
 [ext_resource type="Script" uid="uid://bmxi72tmo4tlf" path="res://Scripts/mundo_infinito.gd" id="1_1b43r"]
-[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="1_rf0jx"]
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/Nodo2D/fondo.tscn" id="1_rf0jx"]
 [ext_resource type="Script" uid="uid://dj3a8ymncoyco" path="res://Scripts/UI/camera_2d_2.gd" id="2_bbn7i"]
 [ext_resource type="PackedScene" uid="uid://boxdg0ck3mt3x" path="res://Actores/invocador.tscn" id="3_1b43r"]
 [ext_resource type="PackedScene" uid="uid://bfr1qv2bbm1we" path="res://Actores/pon.tscn" id="4_vtrsb"]
-[ext_resource type="PackedScene" uid="uid://dh5jvlvmxv0ei" path="res://Escenas/area_inmune.tscn" id="5_sjdbr"]
+[ext_resource type="PackedScene" uid="uid://dh5jvlvmxv0ei" path="res://Escenas/Nodo2D/area_inmune.tscn" id="5_sjdbr"]
 [ext_resource type="PackedScene" uid="uid://bjteyx1ut0pop" path="res://Actores/dr_medusa.tscn" id="6_5tan2"]
-[ext_resource type="PackedScene" uid="uid://cijiqea28tuva" path="res://Escenas/hud.tscn" id="7_8x1u4"]
-[ext_resource type="PackedScene" uid="uid://boplufmbjn320" path="res://Escenas/menu_pausa.tscn" id="8_3qoy6"]
+[ext_resource type="PackedScene" uid="uid://cijiqea28tuva" path="res://Escenas/Control/hud.tscn" id="7_8x1u4"]
+[ext_resource type="PackedScene" uid="uid://boplufmbjn320" path="res://Escenas/Control/menu_pausa.tscn" id="8_3qoy6"]
 [ext_resource type="Texture2D" uid="uid://jfs340q37ggr" path="res://Sprites/prototipos/peligro.png" id="9_bbn7i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1b43r"]
