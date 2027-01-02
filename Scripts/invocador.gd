@@ -65,6 +65,8 @@ func _on_demora_invocacion_timeout() -> void:
 	num+=1
 	var direccion_aleatoria = randf_range((PI/2)+0.5,(PI*3/2)-0.5)
 	invocarEnemigo1(direccion_aleatoria)
+	direccion_aleatoria = randf_range((PI/2)+0.5,(PI*3/2)-0.5)
+	invocadorBox(direccion_aleatoria)
 	demoraInvocacion.start()
 
 

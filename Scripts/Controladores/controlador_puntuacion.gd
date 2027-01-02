@@ -74,6 +74,8 @@ func get_puntuacion() -> int:
 	return puntuacion
 func set_puntuacion(nueva_puntuacion):
 	puntuacion = nueva_puntuacion
+func sumar_puntuacion(nueva_puntuacion):
+	puntuacion += nueva_puntuacion
 func set_elemento_puntuacion(nueva_puntuacion):
 	elemento["puntuacion"] = nueva_puntuacion
 func set_elemento_nombre(nuevo_nombre):
@@ -114,7 +116,6 @@ func reiniciar_top10():
 	archivo = null
 
 func guardar_top10():
-	#print(elemento)
 	var num = 0
 	if puntuacion > top10["10"]["puntuacion"]:
 		while not num == 10 and puntuacion >= top10[str(10-num)]["puntuacion"]:
@@ -149,6 +150,7 @@ func cargar_top10():
 		return
 	var datos: Variant = archivo.get_var()
 	archivo = null
+	#creo que esto lo puedo hacer simplemente con top10 = datos, pero no quiero tocar algo que funciona haha
 	if datos is Dictionary:
 		for i in range(1,11):
 			top10[str(i)] = datos[str(i)]

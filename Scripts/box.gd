@@ -5,10 +5,16 @@ const PUNTOS = preload("uid://cnrkcno3irvgh")
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jugador = get_tree().get_first_node_in_group("jugador")
 
+var oneshotLogro = false
 var texto = ""
 var oneshot: bool = false
 var puntos:int = 10
-
+var logro_mejoras:Dictionary = {
+	"BARRERA":false,
+	"MULTIDISPARO":false,
+	"RAPIDO":false,
+	"VIDA":false
+}
 var tipoActual:tipo = tipo.INICIAL
 enum tipo {
 	INICIAL,
@@ -44,20 +50,40 @@ func crear_puntos(_texto):
 	get_tree().root.add_child(p)
 
 func elegir_tipo_mejora():
-	var num = randi_range(1,4)
+	ControladorEstadisticas.sumar_powerupsUsados(1)
+	var num = 4#randi_range(1,4)
+	if not oneshotLogro:
+		ControladorLogros.desbloquear_logro.emit(5)
+		oneshotLogro = true
+	elif ControladorEstadisticas.cantidad_powerupsUsados() == 3:
+		ControladorEstadisticas.sumar_powerupsUsados(6)
+	elif ControladorEstadisticas.cantidad_powerupsUsados() == 10:
+		ControladorEstadisticas.sumar_powerupsUsados(7)
+	elif ControladorEstadisticas.cantidad_powerupsUsados() == 30:
+		ControladorEstadisticas.sumar_powerupsUsados(8)
+	elif ControladorEstadisticas.cantidad_powerupsUsados() == 100:
+		ControladorEstadisticas.sumar_powerupsUsados(9)
+	elif ControladorEstadisticas.cantidad_powerupsUsados() == 500:
+		ControladorEstadisticas.sumar_powerupsUsados(10)
 	match num:
 		1:
 			tipoActual = tipo.BARRERA
 			texto = "Barrera"
+			logro_mejoras["BARRERA"] = true
 		2:
 			tipoActual = tipo.MULTIDISPARO
 			texto = "Multidisparo"
+			logro_mejoras["MULTIDISPARO"] = true
 		3:
 			tipoActual = tipo.RAPIDO
 			texto = "Rapido"
+			logro_mejoras["RAPIDO"] = true
 		4:
 			tipoActual = tipo.VIDA
 			texto = "Vida"
+			logro_mejoras["VIDA"] = true
+	if logro_mejoras["BARRERA"] and logro_mejoras["MULTIDISPARO"] and logro_mejoras["RAPIDO"] and logro_mejoras["VIDA"]:
+		ControladorLogros.desbloquear_logro.emit(4)
 
 func mostrar_mejora():
 	match (tipoActual):

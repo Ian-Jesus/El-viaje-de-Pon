@@ -13,7 +13,7 @@ var explota = false
 var oneshot = false
 # Constantes
 const Y_CAMBIO_BOMBA:float = 580.0
-const Y_PON:float = 700.0
+const Y_PON:float = 750.0
 
 func _ready() -> void:
 	Global.doom.connect(Callable(self,"destruir"))

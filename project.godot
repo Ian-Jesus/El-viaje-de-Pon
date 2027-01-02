@@ -20,11 +20,14 @@ config/icon="res://Sprites/icon.svg"
 Global="*uid://dac2sursjpudt"
 GAudio="*uid://cxudukuotf4ox"
 ControladorPuntuacion="*uid://cuc64mbx4r7yr"
+ControladorLogros="*uid://c6kukt7qq4ymd"
+ControladorEstadisticas="*uid://w0mo8ys5ucnq"
 
 [display]
 
 window/size/viewport_width=768
 window/size/viewport_height=1024
+window/size/mode=3
 window/size/initial_position=Vector2i(-300, 0)
 window/stretch/mode="canvas_items"
 
@@ -45,6 +48,7 @@ camara=""
 pausa=""
 jugador=""
 mejora=""
+HUD=""
 
 [input]
 

@@ -1,50 +1,74 @@
 [gd_scene format=3 uid="uid://bx2b4vqb1trdv"]
 
+[ext_resource type="Script" uid="uid://p704wuygylqo" path="res://Scripts/UI/logro.gd" id="1_tt3y4"]
 [ext_resource type="Texture2D" uid="uid://djl4v0bfdqec" path="res://Sprites/calamardo.png" id="1_v42k7"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_jppg2"]
+font_size = 15
+
+[sub_resource type="LabelSettings" id="LabelSettings_tt3y4"]
+font_size = 13
+font_color = Color(0.59375, 0.59375, 0.59375, 1)
+
 [node name="Logro" type="Control" unique_id=1131036862]
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
-offset_left = 8.0
-offset_top = 9.0
-offset_right = 8.0
-offset_bottom = 9.0
+offset_left = 14.0
+offset_top = -105.0
+offset_right = 14.0
+offset_bottom = -105.0
+scale = Vector2(1.1, 1.1)
+script = ExtResource("1_tt3y4")
 
 [node name="Panel" type="Panel" parent="." unique_id=933523840]
 layout_mode = 0
-offset_left = -5.0
-offset_top = -5.0
-offset_right = 238.0
-offset_bottom = 67.0
+offset_left = -7.2727275
+offset_top = -17.272728
+offset_right = 255.45454
+offset_bottom = 90.90909
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1862584978]
 layout_mode = 0
 offset_left = -2.0
-offset_top = -1.0
-offset_right = 236.0
-offset_bottom = 64.0
+offset_top = -10.909088
+offset_right = 237.0
+offset_bottom = 81.818184
 alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1855224045]
 layout_mode = 2
 
-[node name="desbloqueado" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=38333360]
-layout_mode = 2
-size_flags_horizontal = 10
-text = "Logro Desbloqueado !"
-horizontal_alignment = 2
-
-[node name="desbloqueado2" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1053121950]
+[node name="desbloqueado" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1053121950]
+custom_minimum_size = Vector2(170, 0)
+custom_maximum_size = Vector2(170, -1)
 layout_mode = 2
 size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 12
+text = "Logro Desbloqueado !"
+label_settings = SubResource("LabelSettings_jppg2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="descripcion" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1892163103]
+custom_minimum_size = Vector2(170, 0)
+custom_maximum_size = Vector2(170, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 12
 text = "texto descriptivo..."
+label_settings = SubResource("LabelSettings_tt3y4")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel" type="Panel" parent="HBoxContainer" unique_id=1943447430]
-custom_minimum_size = Vector2(65, 65)
+custom_minimum_size = Vector2(75, 65)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Panel" unique_id=1295190512]
+[node name="imagenLogro" type="TextureRect" parent="HBoxContainer/Panel" unique_id=1295190512]
 custom_minimum_size = Vector2(60, 60)
 custom_maximum_size = Vector2(60, 60)
 layout_mode = 1
@@ -61,3 +85,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_v42k7")
 expand_mode = 1
+
+[node name="Logro" type="CanvasLayer" parent="." unique_id=391780830]
+layer = 7

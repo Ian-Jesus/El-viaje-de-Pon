@@ -3,7 +3,7 @@ extends Node2D
 const BOTONES = preload("uid://d1kp07tvhp6yx")
 const BOMBA = preload("uid://c8aqt8ixb7whn")
 var nivel
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	Global.aumentarDificultad.connect(_aumentaVelocidad)
 	Global.derrota.connect(terminar_musica)
@@ -23,6 +23,3 @@ func crear_bomba():
 	var bomba = BOMBA.instantiate()
 	bomba.iniciar(Vector2(768/2,-50))
 	add_child(bomba)
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass

@@ -66,14 +66,32 @@ func _ready() -> void:
 
 func _victoria():
 	_detener()
-	Global.tiempo = tiempo
+	Global.set_tiempo(tiempo)
 
 func _derrota():
 	_detener()
-	Global.tiempo = tiempo
+	Global.set_tiempo(tiempo)
 
 func _sumar_puntuacion(_puntos: int) -> void:
-	ControladorPuntuacion.puntuacion += _puntos
+	ControladorPuntuacion.sumar_puntuacion(_puntos)
+	if ControladorPuntuacion.get_puntuacion() >= 100:
+		ControladorLogros.desbloquear_logro.emit(16)
+	if ControladorPuntuacion.get_puntuacion() >= 1000:
+		ControladorLogros.desbloquear_logro.emit(17)
+	if ControladorPuntuacion.get_puntuacion() >= 5000:
+		ControladorLogros.desbloquear_logro.emit(18)
+	if ControladorPuntuacion.get_puntuacion() >= 10000:
+		ControladorLogros.desbloquear_logro.emit(19)
+	if ControladorPuntuacion.get_puntuacion() >= 20000:
+		ControladorLogros.desbloquear_logro.emit(20)
+	if ControladorPuntuacion.get_puntuacion() >= 30000:
+		ControladorLogros.desbloquear_logro.emit(21)
+	if ControladorPuntuacion.get_puntuacion() >= 40000:
+		ControladorLogros.desbloquear_logro.emit(22)
+	if ControladorPuntuacion.get_puntuacion() >= 50000:
+		ControladorLogros.desbloquear_logro.emit(23)
+	if ControladorPuntuacion.get_puntuacion() >= 100000:
+		ControladorLogros.desbloquear_logro.emit(24)
 
 func _mostrar_sumar_puntacion() -> void:
 	if ControladorPuntuacion.puntuacion > puntos and not oneshot_puntos:

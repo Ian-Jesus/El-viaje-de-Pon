@@ -138,7 +138,8 @@ func habilidad(animatedSprite:AnimatedSprite2D,tiempo:float,tipo):
 func sumarVida():
 	vida+=1
 	agregarVida.emit()
-	
+	if vida >= 9:
+		ControladorLogros.desbloquear_logro.emit(3)
 
 func activar_mejora(body):
 	var tipoBox = mejora.devolver_tipo()

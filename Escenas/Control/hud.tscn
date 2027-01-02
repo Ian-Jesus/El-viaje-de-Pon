@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://c527sto0k3emv" path="res://Sprites_Finales/BarrasVida/6.png" id="24_axtw5"]
 [ext_resource type="Texture2D" uid="uid://b24yfc1rs5fbt" path="res://Sprites_Finales/BarrasVida/1.png" id="24_i528q"]
 
-[node name="HUD" type="CanvasLayer" unique_id=1808341901]
+[node name="HUD" type="CanvasLayer" unique_id=1808341901 groups=["HUD"]]
 script = ExtResource("1_4nel0")
 bvp = Array[Resource]([ExtResource("2_0p20x"), ExtResource("3_tbrkm"), ExtResource("4_lqiex"), ExtResource("5_tctaf")])
 bvdm = Array[Resource]([ExtResource("10_tctaf"), ExtResource("9_lqiex"), ExtResource("8_tbrkm"), ExtResource("7_0p20x"), ExtResource("6_he5oc"), ExtResource("5_1iyui"), ExtResource("4_wttlh"), ExtResource("3_eo1ok")])

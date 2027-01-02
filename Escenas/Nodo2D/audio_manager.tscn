@@ -131,12 +131,14 @@ script = ExtResource("2_88f8n")
 limit = 1
 type = 15
 sound_effect = ExtResource("18_1oqwm")
+volumen = -5.0
 metadata/_custom_type_script = "uid://bjyv5n68ugsml"
 
 [sub_resource type="Resource" id="Resource_3t6ww"]
 script = ExtResource("2_88f8n")
 type = 16
 sound_effect = ExtResource("19_q50yo")
+volumen = -10.0
 metadata/_custom_type_script = "uid://bjyv5n68ugsml"
 
 [sub_resource type="Resource" id="Resource_anim8"]
@@ -144,6 +146,7 @@ script = ExtResource("2_88f8n")
 limit = 6
 type = 17
 sound_effect = ExtResource("20_3t6ww")
+volumen = -5.0
 metadata/_custom_type_script = "uid://bjyv5n68ugsml"
 
 [node name="AudioManager" type="Node2D" unique_id=1958144412]

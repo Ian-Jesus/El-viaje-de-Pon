@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cry244f8tk1eq" path="res://Scripts/UI/jugar_menu.gd" id="1_mbumu"]
 [ext_resource type="Texture2D" uid="uid://vprrc75xkgdi" path="res://Sprites/prototipos/Huds/botonN.png" id="1_sdgt8"]
-[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/fondo.tscn" id="2_hqyde"]
+[ext_resource type="PackedScene" uid="uid://bke8757iwyrpj" path="res://Escenas/Nodo2D/fondo.tscn" id="2_hqyde"]
 [ext_resource type="Texture2D" uid="uid://bhp53ntcwgkpf" path="res://Sprites/prototipos/Huds/BotonP.png" id="2_mbumu"]
 [ext_resource type="Texture2D" uid="uid://w2yjcwim8jvu" path="res://Sprites/prototipos/Huds/BotonH.png" id="3_hqyde"]
 [ext_resource type="Texture2D" uid="uid://x5xpqsvjbh2" path="res://Sprites/prototipos/Huds/boton1N.png" id="4_7w5bg"]

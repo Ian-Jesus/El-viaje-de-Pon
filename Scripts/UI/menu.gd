@@ -2,6 +2,7 @@ extends Control
 
 func _ready() -> void:
 	ControladorPuntuacion.cargar_max_puntuacion()
+#	ControladorLogros.crear_logro(1)
 
 func _on_jugar_pressed() -> void:
 	GAudio.create_2d_audio(SoundEffect.SOUND_EFFECT_TYPE.BOTON)
